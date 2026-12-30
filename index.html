@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cricket Champions 27 — Play Online &amp; Android App</title>
-  <meta name="description" content="Cricket Champions 27: IPL Franchise Edition. Enter your name, play quick cricket matches in the browser, earn XP, level up, and explore the Android app." />
+  <title>Cricket Champions 27 — Play Online</title>
+  <meta name="description" content="Cricket Champions 27: IPL Franchise Edition. Enter your name, play quick cricket matches in the browser, earn XP, and level up." />
   <link rel="icon" type="image/png" href="./app/src/main/res/drawable/ic_user_logo_square.png" />
   <style>
     :root {
@@ -538,45 +538,6 @@
       flex-shrink: 0;
     }
 
-    /* Feature Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .feat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .feat-card img {
-      width: 100%;
-      height: 132px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 4px;
-    }
-
-    .feat-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 197, 66, 0.45);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-    }
-
-    .feat-card h3 { font-size: 1rem; font-weight: 800; color: var(--white); }
-    .feat-card p { font-size: 0.84rem; color: var(--muted); }
-
     /* Teams Row */
     .teams-wrap {
       display: flex;
@@ -711,8 +672,7 @@
 
       <nav class="nav-links">
         <a href="#play">Play Now</a>
-        <a href="#features">Features</a>
-        <a href="#android">Android App</a>
+        <a href="#teams">Teams</a>
         <div class="profile-pill" id="openNameBtn" title="Change Player Name">
           <div class="avatar-dot" id="navAvatar">P</div>
           <div class="pill-meta">
@@ -732,17 +692,15 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
           <div>
-            <div class="badge">Live Web Edition + Android App</div>
+            <div class="badge">Live Web Edition</div>
             <h1>Cricket Champions 27</h1>
             <p>
-              Enter your player name, smash sixes right here in your browser to earn XP and level up,
-              and experience the full native Android IPL franchise game with ₹90 Cr Mega Auctions,
-              10 teams, Day/Night stadium matches, and live commentary.
+              Enter your player name, smash sixes right here in your browser, earn XP and coins,
+              and level up from Rookie to Hall of Famer.
             </p>
             <div class="hero-actions">
               <a href="#play" class="btn btn-gold">Play Quick Match</a>
               <button class="btn btn-outline" id="changeNameHeroBtn">Set Player Name</button>
-              <a href="#android" class="btn btn-emerald">Android App Guide</a>
             </div>
           </div>
 
@@ -830,56 +788,8 @@
       </div>
     </section>
 
-    <!-- Full Android App Showcase -->
-    <section id="features">
-      <div class="section-head">
-        <div>
-          <h2>Inside the Full Android App</h2>
-          <p>Everything built natively in Kotlin &amp; Jetpack Compose</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="feat-card">
-          <img src="./app/src/main/res/drawable/img_stadium_hero_1797951432488.jpg" alt="Floodlit Cricket Stadium" />
-          <h3>Landscape 3D Match Arena</h3>
-          <p>Full-screen Day/Night stadium with playable Batting AND Bowling modes, camera angles (TV, Zoom, High), and 0.45x slow-mo replays.</p>
-        </div>
-
-        <div class="feat-card">
-          <img src="./app/src/main/res/drawable/img_auction_stage_1797951434755.jpg" alt="IPL Mega Auction Stage" />
-          <h3>₹90 Cr All-Players Mega Auction</h3>
-          <p>Bid against 9 AI franchises on 130 players, buy &amp; sell free agents, manage Playing XI order, and earn coins &amp; XP on every signing.</p>
-        </div>
-
-        <div class="feat-card">
-          <img src="./app/src/main/res/drawable/img_trophy_banner_1797951433272.jpg" alt="Championship Trophy" />
-          <h3>IPL 2027 Tournament &amp; Rewards</h3>
-          <p>League stage, NRR points table, Qualifier 1, Eliminator, Qualifier 2, and Final. Lift the trophy to earn +20 Coins and +250 XP!</p>
-        </div>
-
-        <div class="feat-card">
-          <div class="feat-icon">⭐</div>
-          <h3>Name Setup &amp; Level Up System</h3>
-          <p>Zero login friction — just enter your name, pick your badge color, and rank up from Rookie to Hall of Famer with automatic bonus coins.</p>
-        </div>
-
-        <div class="feat-card">
-          <div class="feat-icon">🎙️</div>
-          <h3>Live Commentary &amp; Realistic SFX</h3>
-          <p>Procedural bat cracks, crowd cheers, wicket rattles, celebration horns, and Android text-to-speech match commentary with volume controls.</p>
-        </div>
-
-        <div class="feat-card">
-          <div class="feat-icon">💾</div>
-          <h3>Save &amp; Resume Matches</h3>
-          <p>Auto-saves every ball, tournament progress, coins, XP, and level locally so you can pause and pick up right where you left off.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 10 Franchises -->
-    <section>
+    <section id="teams">
       <div class="section-head">
         <div>
           <h2>10 IPL Franchises</h2>
@@ -899,33 +809,6 @@
         <span class="team-pill">LSG • Lucknow</span>
       </div>
     </section>
-
-    <!-- Android App Build Guide -->
-    <section id="android">
-      <div class="section-head">
-        <div>
-          <h2>Get the Android App</h2>
-          <p>Open the native Kotlin / Jetpack Compose project from this same repository</p>
-        </div>
-      </div>
-      <div class="grid">
-        <div class="feat-card">
-          <div class="feat-icon">1️⃣</div>
-          <h3>Open in Android Studio</h3>
-          <p>Clone or download the ZIP of this GitHub repository, unzip it, and choose <strong>File → Open</strong> in Android Studio.</p>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon">2️⃣</div>
-          <h3>Sync Gradle &amp; Run</h3>
-          <p>Let Gradle sync dependencies, then press <strong>Run</strong> on an Android phone or emulator, or use <strong>Build → Build APK(s)</strong>.</p>
-        </div>
-        <div class="feat-card">
-          <div class="feat-icon">3️⃣</div>
-          <h3>GitHub Pages Fixed</h3>
-          <p>This root <code>index.html</code> and <code>.nojekyll</code> power the live website directly from your repository's default branch.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -938,7 +821,7 @@
   <!-- Enter Player Name Modal -->
   <div class="modal-backdrop" id="nameModal">
     <div class="modal">
-      <img class="modal-logo" src="./app/src/main/res/drawable/ic_user_logo_square.png" alt="App Logo" />
+      <img class="modal-logo" src="./app/src/main/res/drawable/ic_user_logo_square.png" alt="Cricket Champions 27 logo" />
       <h2>ENTER YOUR NAME</h2>
       <p>No login or password needed — jump straight into the stadium and start leveling up!</p>
       <input type="text" id="playerNameInput" class="input-box" maxlength="20" placeholder="e.g. Virat, Rohit, Captain" />
