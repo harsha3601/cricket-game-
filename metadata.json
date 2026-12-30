@@ -1,0 +1,6 @@
+{
+  "name": "Cricket Champions 27",
+  "description": "10-team IPL tournament manager with live player auction, squad batting and bowling orders, points table, playoffs, finals, and an interactive 3D-perspective 360-degree batting engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

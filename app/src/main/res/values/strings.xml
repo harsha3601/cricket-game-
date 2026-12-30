@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Cricket 27</string>
+    <string name="brand_title">CRICKET CHAMPIONS 27</string>
+    <string name="brand_subtitle">IPL FRANCHISE EDITION</string>
+    <string name="nav_hub">Hub</string>
+    <string name="nav_auction">Auction</string>
+    <string name="nav_squad">Squad</string>
+    <string name="nav_table">Table</string>
+    <string name="nav_nets">3D Bat</string>
+    <string name="action_play_match">Play Match</string>
+    <string name="action_simulate">Simulate</string>
+    <string name="action_bid">Place Bid</string>
+    <string name="action_pass">Pass</string>
+    <string name="action_swing">Swing</string>
+    <string name="action_loft">Loft</string>
+    <string name="cd_stadium_hero">Floodlit cricket stadium at night</string>
+    <string name="cd_auction_stage">IPL player auction stage</string>
+    <string name="cd_trophy_banner">Golden championship cricket trophy</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_move_up">Move player up in order</string>
+    <string name="cd_move_down">Move player down in order</string>
+</resources>
