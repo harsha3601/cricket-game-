@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KING CRICKET 3D — Browser 3D Cricket Game</title>
-  <meta name="description" content="KING CRICKET 3D: Full-featured browser-based Three.js 3D cricket simulation with batting, bowling, fielding, tournaments, World Cup, career mode, player customisation, English & Kannada commentary, and local/online multiplayer." />
+  <meta name="description" content="KING CRICKET 3D: Full-featured browser-based Three.js 3D cricket simulation with 360° batting styles, Pro Camera, UltraEdge/Snickometer/Hotspot DRS, pink-ball Test cricket, Auction Draft, Road to League, World Cup, Career, English & Kannada commentary, and 1v1/2v2/Co-op/Spectator multiplayer." />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -20,7 +20,7 @@
         <div class="auth-hero-body">
           <span class="kicker">WebGL 3D Cricket Simulation</span>
           <h1>KING CRICKET 3D</h1>
-          <p>360° batting, swing &amp; spin bowling, manual fielding, rain &amp; floodlit stadiums, Career, World Cup, English &amp; Kannada commentary, and full player customisation right in your browser.</p>
+          <p>360° batting styles, Pro Camera, UltraEdge &amp; Hotspot DRS, Day-Night Pink-Ball Tests, Player Auction Draft, 13 game modes, English &amp; Kannada commentary, and live WebSocket multiplayer.</p>
         </div>
       </div>
       <div class="auth-form-side">
@@ -46,16 +46,14 @@
         </form>
         <button type="button" class="btn btn-outline" id="guestPlayBtn">Play as Guest</button>
         <p style="font-size:0.74rem;color:var(--muted);text-align:center;">
-          Profiles, coins, XP, shot presets, custom kits &amp; stats save automatically in your browser.
+          Profiles, coins, drafted squads, highlights &amp; cloud-export backups save right in your browser.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Shared Header template injected via JS into sub-pages -->
-
   <!-- =================================================
-       2. MAIN MENU
+       2. MAIN MENU (ALL 13 GAME MODES + MANAGEMENT)
        ================================================= -->
   <section id="scr-menu" class="screen hidden">
     <div class="page-wrap">
@@ -65,30 +63,38 @@
         <img src="./assets/logo.png" alt="KING CRICKET 3D Stadium" />
         <div class="hero-inner">
           <div>
-            <span class="kicker">Main Menu</span>
+            <span class="kicker">Main Menu • 13 Modes</span>
             <h2 id="menuWelcome">Welcome, Champion!</h2>
-            <p>Pick a game mode below — Quick Match, Practice Nets, Career, Tournament, World Cup, Local 2-Player, or Online Lobby.</p>
+            <p>Play Quick Match, Pink-Ball Test, ODI, T20, Road to World Cup, Road to League, Auction Draft, Challenges, Career, Local 2P, Online 1v1/2v2/Co-op, or Spectator Mode.</p>
           </div>
           <button type="button" class="btn btn-gold" data-action="quick-match">QUICK MATCH →</button>
         </div>
       </div>
 
       <div class="grid-4">
-        <button type="button" class="mode-tile" data-action="quick-match"><div class="mode-ico">🏏</div><strong>Quick Match</strong><span>1/2/5 Ov, T20, ODI or Test</span></button>
-        <button type="button" class="mode-tile" data-action="practice"><div class="mode-ico">🎯</div><strong>Practice Nets</strong><span>Unlimited batting &amp; shot presets</span></button>
-        <button type="button" class="mode-tile" data-action="challenge"><div class="mode-ico">🔥</div><strong>Challenge Mode</strong><span>Chase 24 runs in 1 over!</span></button>
-        <button type="button" class="mode-tile" data-nav="career"><div class="mode-ico">📈</div><strong>Career Dashboard</strong><span>XP levels, rank &amp; history</span></button>
-        <button type="button" class="mode-tile" data-action="open-tournament"><div class="mode-ico">🏆</div><strong>Tournament Mode</strong><span>Groups, knockouts &amp; final</span></button>
-        <button type="button" class="mode-tile" data-action="open-worldcup"><div class="mode-ico">🌍</div><strong>World Cup Mode</strong><span>8-team global championship</span></button>
-        <button type="button" class="mode-tile" data-nav="multiplayer"><div class="mode-ico">⚔️</div><strong>Multiplayer Lobby</strong><span>Local 2P &amp; WebSocket rooms</span></button>
-        <button type="button" class="mode-tile" data-nav="customize"><div class="mode-ico">👕</div><strong>Customisation</strong><span>Kits, helmets, bats &amp; gloves</span></button>
+        <button type="button" class="mode-tile" data-action="quick-match"><div class="mode-ico">🏏</div><strong>1. Quick Match</strong><span>Fast 1/2/5-over 3D match</span></button>
+        <button type="button" class="mode-tile" data-action="practice"><div class="mode-ico">🎯</div><strong>2. Practice Nets</strong><span>Unlimited batting &amp; bowling</span></button>
+        <button type="button" class="mode-tile" data-nav="challenges"><div class="mode-ico">🔥</div><strong>3. Challenge Mode</strong><span>4 special match scenarios</span></button>
+        <button type="button" class="mode-tile" data-action="open-worldcup"><div class="mode-ico">🌍</div><strong>4. Road to World Cup</strong><span>8-team global championship</span></button>
+        <button type="button" class="mode-tile" data-action="open-league"><div class="mode-ico">🏟️</div><strong>5. Road to League</strong><span>Draft squad &amp; win season</span></button>
+        <button type="button" class="mode-tile" data-action="test-cricket"><div class="mode-ico">⚪</div><strong>6. Test Cricket</strong><span>Red or Pink-Ball Day-Night</span></button>
+        <button type="button" class="mode-tile" data-action="odi-cricket"><div class="mode-ico">🥇</div><strong>7. ODI Cricket</strong><span>Classic 50-over match</span></button>
+        <button type="button" class="mode-tile" data-action="t20-cricket"><div class="mode-ico">⚡</div><strong>8. T20 Cricket</strong><span>Explosive 20-over clash</span></button>
+        <button type="button" class="mode-tile" data-action="open-tournament"><div class="mode-ico">🏆</div><strong>9. Tournament Mode</strong><span>Groups, knockouts &amp; final</span></button>
+        <button type="button" class="mode-tile" data-nav="career"><div class="mode-ico">📈</div><strong>10. Career Mode</strong><span>Upgrade player, stats &amp; cloud</span></button>
+        <button type="button" class="mode-tile" data-action="local-mp"><div class="mode-ico">🤝</div><strong>11. Local Multiplayer</strong><span>2 players on one device</span></button>
+        <button type="button" class="mode-tile" data-nav="multiplayer"><div class="mode-ico">⚔️</div><strong>12. Online Multiplayer</strong><span>1v1, 2v2 &amp; co-op rooms</span></button>
+        <button type="button" class="mode-tile" data-action="spectator"><div class="mode-ico">📺</div><strong>13. Spectator Mode</strong><span>Watch live WebSocket matches</span></button>
+        <button type="button" class="mode-tile" data-nav="auction"><div class="mode-ico">🔨</div><strong>Player Auction</strong><span>Draft stars with virtual pts</span></button>
+        <button type="button" class="mode-tile" data-nav="create-team"><div class="mode-ico">🛡️</div><strong>Create Custom Team</strong><span>Custom logo, name &amp; colours</span></button>
+        <button type="button" class="mode-tile" data-nav="customize"><div class="mode-ico">👕</div><strong>Kits &amp; Equipment</strong><span>Faces, jerseys, bats &amp; pads</span></button>
         <button type="button" class="mode-tile" data-nav="settings"><div class="mode-ico">⚙️</div><strong>Settings &amp; Controls</strong><span>Language, graphics &amp; keys</span></button>
       </div>
     </div>
   </section>
 
   <!-- =================================================
-       3 & 4. SELECT TEAMS (+ QUICK MATCH ENTRY)
+       3 & 4. SELECT TEAMS (+ CUSTOM TEAMS)
        ================================================= -->
   <section id="scr-teams" class="screen hidden">
     <div class="page-wrap">
@@ -96,11 +102,11 @@
       <div class="card">
         <div class="card-title">
           <h2>Select Teams</h2>
-          <span>Choose your franchise and opponent (or edit your team name)</span>
+          <span>Includes your created custom franchises &amp; drafted League squad</span>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="customTeamName">Custom Your Team Name (optional)</label>
+            <label for="customTeamName">Custom Team Name Override (optional)</label>
             <input id="customTeamName" maxlength="22" placeholder="Leave blank for default team name" />
           </div>
           <div class="field">
@@ -111,23 +117,27 @@
         <div class="grid-4" id="teamGrid"></div>
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" data-nav="menu">← Main Menu</button>
-          <button type="button" class="btn btn-gold" data-nav="players">Next: Select Playing XI →</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-cyan" data-nav="create-team">+ Create Team</button>
+            <button type="button" class="btn btn-gold" data-nav="players">Next: Select Playing XI →</button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =================================================
-       5. SELECT PLAYERS (PLAYING XI)
+       5. SELECT PLAYERS (PLAYING XI + TEAM MANAGEMENT)
        ================================================= -->
   <section id="scr-players" class="screen hidden">
     <div class="page-wrap">
       <div class="topbar" data-topbar></div>
       <div class="card">
         <div class="card-title">
-          <h2>Select Opening Batter &amp; Bowler (Playing XI)</h2>
+          <h2>Team Management &amp; Playing XI</h2>
           <span id="xiTeamLabel">King Royals XI</span>
         </div>
+        <p style="font-size:0.78rem;color:var(--muted);">Assign Opening Batter (BAT), Lead Bowler (BWL), Captain (C), and Wicketkeeper (WK). Auction-drafted players appear at the top!</p>
         <div style="overflow-x:auto;">
           <table class="data-table" id="xiTable"></table>
         </div>
@@ -160,7 +170,7 @@
   </section>
 
   <!-- =================================================
-       7. MATCH SETTINGS
+       7. MATCH SETTINGS (DAY/EVENING/DUSK/NIGHT + PINK BALL)
        ================================================= -->
   <section id="scr-match-settings" class="screen hidden">
     <div class="page-wrap">
@@ -168,7 +178,7 @@
       <div class="card">
         <div class="card-title">
           <h2>Match Settings</h2>
-          <span>Format, time of day, weather, pitch &amp; fielding controls</span>
+          <span>Format, Day/Evening/Dusk/Night, Pink-Ball Test, Weather &amp; Fielding</span>
         </div>
         <div class="grid-2">
           <div>
@@ -180,7 +190,16 @@
             <div class="chips" id="lightChips">
               <button type="button" class="chip" data-light="day">Day</button>
               <button type="button" class="chip" data-light="evening">Evening</button>
+              <button type="button" class="chip" data-light="dusk">Dusk</button>
               <button type="button" class="chip active" data-light="night">Night</button>
+            </div>
+          </div>
+          <div>
+            <p style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;font-weight:700;">Ball Type (Pink-Ball Test)</p>
+            <div class="chips" id="ballTypeChips">
+              <button type="button" class="chip active" data-ball="white">White Ball</button>
+              <button type="button" class="chip" data-ball="red">Red Ball</button>
+              <button type="button" class="chip" data-ball="pink">Pink Ball (D/N Test)</button>
             </div>
           </div>
           <div>
@@ -259,12 +278,19 @@
           <span class="sb-team" id="hudTeamLbl">KRC • INN 1</span>
           <span class="sb-score" id="hudScore">0 / 0</span>
         </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:2px;">
+          <span class="badge-test hidden" id="hudTestDayBadge">DAY 1 • SESSION 1</span>
+          <span class="badge-pink hidden" id="hudPinkBallBadge">PINK BALL</span>
+          <span class="badge-spec hidden" id="hudSpecBadge">SPECTATING LIVE</span>
+        </div>
         <div class="sb-sub" id="hudMeta">Ov 0.0 (1.0) • CRR 0.00</div>
         <div class="sb-balls" id="hudBalls"></div>
       </div>
 
       <div class="hud-right">
         <div class="hud-row">
+          <button type="button" class="h-pill" id="hudDrsBtn">DRS</button>
+          <button type="button" class="h-pill" id="hudFieldBtn">Field</button>
           <button type="button" class="h-pill" id="hudReplayBtn">Replay</button>
           <button type="button" class="h-pill" id="hudCamBtn">TV</button>
           <button type="button" class="h-pill" id="hudRoleBtn">Role: BAT</button>
@@ -288,14 +314,22 @@
 
     <!-- Bottom Controls -->
     <div class="hud-bottom">
-      <!-- BATTING CONTROLS -->
+      <!-- BATTING CONTROLS (WITH 4 BATTING STYLES) -->
       <div class="hud-panel" id="batHud">
-        <div class="ctrl-cluster">
-          <button type="button" class="h-pill active" data-foot="front">FRONT</button>
-          <button type="button" class="h-pill" data-foot="back">BACK</button>
-          <button type="button" class="h-pill" id="btnDefend">DEFEND</button>
-          <button type="button" class="h-pill active" id="btnShot">SHOT</button>
-          <button type="button" class="h-pill" id="btnLoft">LOFT</button>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="ctrl-cluster" id="batStyleBtns">
+            <button type="button" class="h-pill" data-style="defensive">DEF</button>
+            <button type="button" class="h-pill active" data-style="balanced">BAL</button>
+            <button type="button" class="h-pill" data-style="radical">RAD</button>
+            <button type="button" class="h-pill" data-style="brute">BRUTE</button>
+          </div>
+          <div class="ctrl-cluster">
+            <button type="button" class="h-pill active" data-foot="front">FRONT</button>
+            <button type="button" class="h-pill" data-foot="back">BACK</button>
+            <button type="button" class="h-pill" id="btnDefend">DEFEND</button>
+            <button type="button" class="h-pill active" id="btnShot">SHOT</button>
+            <button type="button" class="h-pill" id="btnLoft">LOFT</button>
+          </div>
         </div>
         <div class="ctrl-cluster">
           <button type="button" class="h-pill" id="btnRun">RUN</button>
@@ -377,7 +411,7 @@
   </section>
 
   <!-- =================================================
-       11. MATCH RESULTS & HIGHLIGHTS
+       11. MATCH RESULTS & SHAREABLE HIGHLIGHTS
        ================================================= -->
   <section id="scr-results" class="screen hidden">
     <div class="page-wrap">
@@ -392,8 +426,12 @@
           <div class="card" style="background:var(--surface);"><span style="color:var(--muted);font-size:0.74rem;">XP Earned</span><strong id="resXp" style="color:var(--cyan);font-size:1.3rem;">+0</strong></div>
         </div>
         <div class="card" style="background:var(--surface);width:100%;max-width:680px;text-align:left;">
-          <h3 style="color:var(--gold);font-size:0.9rem;">Match Highlights</h3>
+          <div class="card-title">
+            <h3 style="color:var(--gold);font-size:0.9rem;">Match Highlights</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="shareHighlightsBtn">Share Highlights</button>
+          </div>
           <div id="resHighlights" style="font-size:0.84rem;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;"></div>
+          <div id="shareMsg" style="font-size:0.76rem;color:var(--emerald);min-height:16px;"></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
           <button type="button" class="btn btn-outline" data-nav="scorecard">View Scorecard</button>
@@ -405,19 +443,41 @@
   </section>
 
   <!-- =================================================
-       12. CAREER DASHBOARD
+       12. CAREER DASHBOARD (UPGRADES, RECORDS & CLOUD SAVE)
        ================================================= -->
   <section id="scr-career" class="screen hidden">
     <div class="page-wrap">
       <div class="topbar" data-topbar></div>
       <div class="card">
         <div class="card-title">
-          <h2>Career Dashboard</h2>
+          <h2>Career Dashboard &amp; Player Records</h2>
           <span id="careerRank">—</span>
         </div>
         <div class="xp-bar"><div class="xp-fill" id="careerXpFill"></div></div>
         <p id="careerXpText" style="font-size:0.8rem;color:var(--cyan);"></p>
         <div class="grid-4" id="careerStatsGrid"></div>
+
+        <h3 style="color:var(--gold);font-size:0.95rem;margin-top:8px;">Develop Your Player (Spend 15 Coins per +2 Boost)</h3>
+        <div class="grid-4" id="careerUpgradeGrid"></div>
+
+        <h3 style="color:var(--cyan);font-size:0.95rem;margin-top:8px;">Cloud Save Backup &amp; Sync</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cloudCodeBox">Export / Import Profile JSON Backup</label>
+            <textarea id="cloudCodeBox" placeholder="Click Export to generate backup JSON, or paste a saved JSON here and click Import."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" id="cloudExportBtn">Export Backup</button>
+              <button type="button" class="btn btn-emerald btn-sm" id="cloudImportBtn">Import Backup</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cloudSyncUrl">Optional Remote Cloud Sync Endpoint (HTTPS)</label>
+            <input id="cloudSyncUrl" placeholder="https://your-server.example/api/profile" />
+            <button type="button" class="btn btn-cyan btn-sm" id="cloudPushBtn">Save Sync URL &amp; Push</button>
+            <span id="cloudStatus" style="font-size:0.76rem;color:var(--muted);">Auto-saves locally in browser storage.</span>
+          </div>
+        </div>
+
         <h3 style="color:var(--gold);font-size:0.95rem;margin-top:8px;">Recent Career Matches</h3>
         <div id="careerLogList" style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;color:#cbd5e1;"></div>
         <div><button type="button" class="btn btn-outline" data-nav="menu">← Main Menu</button></div>
@@ -426,7 +486,7 @@
   </section>
 
   <!-- =================================================
-       13. TOURNAMENT & WORLD CUP DASHBOARD
+       13. TOURNAMENT / WORLD CUP / ROAD TO LEAGUE
        ================================================= -->
   <section id="scr-tournament" class="screen hidden">
     <div class="page-wrap">
@@ -439,7 +499,8 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="tournSimNextBtn">Simulate Next Match</button>
           <button type="button" class="btn btn-emerald btn-sm" id="tournPlayNextBtn">Play My Next Match</button>
-          <button type="button" class="btn btn-outline btn-sm" id="tournResetBtn">New Tournament</button>
+          <button type="button" class="btn btn-cyan btn-sm" data-nav="auction">Open Player Auction</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tournResetBtn">New Season</button>
         </div>
         <div class="grid-2">
           <div>
@@ -458,34 +519,41 @@
   </section>
 
   <!-- =================================================
-       14. MULTIPLAYER LOBBY
+       14. MULTIPLAYER LOBBY (1v1, 2v2, CO-OP & SPECTATOR)
        ================================================= -->
   <section id="scr-multiplayer" class="screen hidden">
     <div class="page-wrap">
       <div class="topbar" data-topbar></div>
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><h2>Local 2-Player Mode</h2><span>Same browser</span></div>
-          <p style="font-size:0.86rem;color:#cbd5e1;">Player 1 bats first while Player 2 bowls/fields, then swap innings to settle who wins on the same device!</p>
+          <div class="card-title"><h2>Local Multiplayer</h2><span>Same device</span></div>
+          <p style="font-size:0.86rem;color:#cbd5e1;">Player 1 bats first while Player 2 bowls/fields, then swap innings to crown the champion on the same browser!</p>
           <button type="button" class="btn btn-emerald" id="startLocal2pBtn">Start Local 2-Player Match</button>
         </div>
         <div class="card">
-          <div class="card-title"><h2>Online 1v1 (WebSocket)</h2><span id="mpStatus">Offline</span></div>
-          <p style="font-size:0.82rem;color:var(--muted);">Real-time online multiplayer uses the included Node.js server (<code>server/multiplayer-server.js</code>). Paste your live WebSocket server URL below to connect, create a private room, or queue for 1v1.</p>
+          <div class="card-title"><h2>Online Multiplayer &amp; Spectator</h2><span id="mpStatus">Offline</span></div>
+          <p style="font-size:0.8rem;color:var(--muted);">Powered by <code>server/multiplayer-server.js</code>. Supports <strong>1v1</strong>, <strong>2v2</strong>, <strong>Co-op</strong> rooms and live <strong>Spectator Mode</strong>.</p>
+          <div class="chips" id="mpModeChips">
+            <button type="button" class="chip active" data-mpmode="1v1">1v1</button>
+            <button type="button" class="chip" data-mpmode="2v2">2v2</button>
+            <button type="button" class="chip" data-mpmode="coop">Co-op</button>
+          </div>
           <div class="field">
             <label for="mpServerUrl">WebSocket Server URL</label>
             <input id="mpServerUrl" placeholder="ws://localhost:8080" value="ws://localhost:8080" />
           </div>
           <div class="field">
-            <label for="mpRoomCode">Room Code (optional to join)</label>
+            <label for="mpRoomCode">Room Code (to join or spectate)</label>
             <input id="mpRoomCode" placeholder="e.g. KING42" maxlength="10" />
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-gold btn-sm" id="mpConnectBtn">Connect</button>
             <button type="button" class="btn btn-cyan btn-sm" id="mpCreateBtn">Create Room</button>
             <button type="button" class="btn btn-emerald btn-sm" id="mpJoinBtn">Join Room</button>
-            <button type="button" class="btn btn-outline btn-sm" id="mpMatchmakeBtn">Find 1v1</button>
+            <button type="button" class="btn btn-outline btn-sm" id="mpMatchmakeBtn">Matchmake</button>
+            <button type="button" class="btn btn-outline btn-sm" id="mpSpectateBtn">Spectate Live</button>
           </div>
+          <div id="mpRoomList" style="font-size:0.76rem;color:#cbd5e1;"></div>
           <div id="mpLog" style="font-size:0.78rem;color:#bae6fd;min-height:24px;">Not connected to a multiplayer server.</div>
         </div>
       </div>
@@ -493,20 +561,29 @@
   </section>
 
   <!-- =================================================
-       15. PLAYER CUSTOMISATION
+       15. PLAYER CUSTOMISATION (FACES, JERSEYS & EQUIPMENT)
        ================================================= -->
   <section id="scr-customize" class="screen hidden">
     <div class="page-wrap">
       <div class="topbar" data-topbar></div>
       <div class="card">
-        <div class="card-title"><h2>Player &amp; Equipment Customisation</h2><span>Earn coins in matches to unlock premium gear!</span></div>
+        <div class="card-title"><h2>Player, Face &amp; Equipment Customisation</h2><span>Earn coins in matches to unlock premium gear!</span></div>
         <div class="grid-3">
           <div class="field"><label for="custName">Jersey Name</label><input id="custName" maxlength="16" /></div>
           <div class="field"><label for="custNo">Jersey Number</label><input id="custNo" maxlength="3" /></div>
           <div class="field"><label for="custPrimary">Jersey Colour</label><input id="custPrimary" type="color" /></div>
           <div class="field"><label for="custHelmet">Helmet Colour</label><input id="custHelmet" type="color" /></div>
           <div class="field"><label for="custSkin">Face / Skin Tone</label><input id="custSkin" type="color" /></div>
+          <div class="field">
+            <label for="custPattern">Jersey Pattern</label>
+            <select id="custPattern">
+              <option value="solid">Classic Solid</option>
+              <option value="stripes">Broadcast Chest Stripe</option>
+            </select>
+          </div>
         </div>
+        <h3 style="color:var(--gold);font-size:0.9rem;">Player Face &amp; Look</h3>
+        <div class="chips" id="custFaceChips"></div>
         <h3 style="color:var(--gold);font-size:0.9rem;">Bats</h3>
         <div class="grid-4" id="custBatGrid"></div>
         <h3 style="color:var(--gold);font-size:0.9rem;">Gloves</h3>
@@ -545,6 +622,7 @@
           <p style="font-size:0.78rem;color:var(--muted);font-weight:700;">Default Camera</p>
           <div class="chips" id="setCamChips">
             <button type="button" class="chip active" data-cam="tv">TV Broadcast</button>
+            <button type="button" class="chip" data-cam="pro">Pro Batsman</button>
             <button type="button" class="chip" data-cam="zoom">Close-Up</button>
             <button type="button" class="chip" data-cam="high">Aerial High</button>
           </div>
@@ -559,6 +637,138 @@
       </div>
     </div>
   </section>
+
+  <!-- =================================================
+       17. CHALLENGE MODE PICKER
+       ================================================= -->
+  <section id="scr-challenges" class="screen hidden">
+    <div class="page-wrap">
+      <div class="topbar" data-topbar></div>
+      <div class="card">
+        <div class="card-title">
+          <h2>Challenge Mode</h2>
+          <span>Beat special scenarios to earn bonus coins &amp; XP!</span>
+        </div>
+        <div class="grid-2" id="challengeGrid"></div>
+        <div><button type="button" class="btn btn-outline" data-nav="menu">← Main Menu</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       18. CREATE CUSTOM TEAM
+       ================================================= -->
+  <section id="scr-create-team" class="screen hidden">
+    <div class="page-wrap">
+      <div class="topbar" data-topbar></div>
+      <div class="card">
+        <div class="card-title">
+          <h2>Custom Team Creator</h2>
+          <span>Design your franchise name, badge &amp; kit colours</span>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label for="ctName">Team Name</label><input id="ctName" maxlength="22" placeholder="e.g. Mysore Warriors" /></div>
+          <div class="field"><label for="ctShort">Short Code (3 letters)</label><input id="ctShort" maxlength="3" placeholder="MSW" /></div>
+          <div class="field"><label for="ctCity">Home City</label><input id="ctCity" maxlength="16" placeholder="Mysuru" /></div>
+          <div class="field"><label for="ctBadge">Logo Emoji</label><input id="ctBadge" maxlength="4" value="🐯" /></div>
+          <div class="field"><label for="ctPrimary">Primary Jersey</label><input id="ctPrimary" type="color" value="#16a34a" /></div>
+          <div class="field"><label for="ctSecondary">Secondary Accent</label><input id="ctSecondary" type="color" value="#f5c542" /></div>
+        </div>
+        <button type="button" class="btn btn-emerald" id="saveCustomTeamBtn">Create &amp; Select Team</button>
+        <div id="ctSavedList" class="grid-3"></div>
+        <div><button type="button" class="btn btn-outline" data-nav="teams">← Back to Teams</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       19. PLAYER AUCTION DRAFT (VIRTUAL POINTS)
+       ================================================= -->
+  <section id="scr-auction" class="screen hidden">
+    <div class="page-wrap">
+      <div class="topbar" data-topbar></div>
+      <div class="card">
+        <div class="card-title">
+          <h2>Virtual Points Player Auction</h2>
+          <span>Purse Remaining: <strong id="aucPurseLbl" style="color:var(--gold);">1000 pts</strong></span>
+        </div>
+        <div class="auction-spot" id="aucCurrentBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span class="kicker" id="aucRoleTag">BAT</span>
+              <h2 id="aucPlayerName">Loading lot...</h2>
+              <div id="aucRatings" style="font-size:0.84rem;color:#dbeafe;">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.72rem;color:var(--muted);">Current Highest Bid</div>
+              <div id="aucBidAmt" style="font-size:1.75rem;font-weight:900;color:var(--gold);">0 pts</div>
+              <div id="aucBidder" style="font-size:0.78rem;color:var(--cyan);">—</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="aucBidBtn">BID +20 pts</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="aucBuyNowBtn">HAMMER / SIGN</button>
+            <button type="button" class="btn btn-outline btn-sm" id="aucSkipBtn">PASS / NEXT LOT</button>
+            <button type="button" class="btn btn-danger btn-sm" id="aucResetBtn">Reset Auction</button>
+          </div>
+          <div id="aucMsg" style="font-size:0.8rem;color:#fef08a;"></div>
+        </div>
+        <h3 style="color:var(--cyan);font-size:0.9rem;">Your Drafted Squad (used in Playing XI &amp; Road to League)</h3>
+        <div id="aucSquadList" class="grid-4"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" data-action="open-league">Go to Road to League →</button>
+          <button type="button" class="btn btn-outline" data-nav="menu">← Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================
+       MODALS: DRS (ULTRAEDGE / SNICKOMETER / HOTSPOT),
+               CUSTOM FIELD PLACEMENT, SHOT MAP, PAUSE, LEVEL UP
+       ================================================= -->
+  <div class="modal-bg" id="drsModal">
+    <div class="modal-card modal-wide">
+      <div class="card-title">
+        <h2>Third Umpire DRS Review</h2>
+        <span id="drsBallLbl">Ball Replay Analysis</span>
+      </div>
+      <div class="drs-grid">
+        <div class="drs-panel">
+          <label>UltraEdge (Waveform Spike)</label>
+          <canvas id="ultraEdgeCanvas" class="drs-canvas" width="280" height="112"></canvas>
+        </div>
+        <div class="drs-panel">
+          <label>Snickometer (Acoustic Sync)</label>
+          <canvas id="snickCanvas" class="drs-canvas" width="280" height="112"></canvas>
+        </div>
+      </div>
+      <div class="drs-panel">
+        <label>Hotspot (Infrared Thermal Bat Impact)</label>
+        <canvas id="hotspotCanvas" class="drs-canvas" width="560" height="120"></canvas>
+      </div>
+      <div class="drs-verdict" id="drsVerdict">ANALYSING...</div>
+      <div class="chips" style="justify-content:center;">
+        <button type="button" class="btn btn-cyan btn-sm" id="drsReplayAudioBtn">Replay Snick Sound</button>
+        <button type="button" class="btn btn-gold btn-sm" id="closeDrsBtn">Back to Match</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="fieldPlaceModal">
+    <div class="modal-card">
+      <h2>Custom Field Placements</h2>
+      <p style="font-size:0.78rem;color:var(--muted);">Pick a formation preset or click inside the stadium circle to move the selected fielder in 3D.</p>
+      <div class="chips" id="fieldPresetChips"></div>
+      <div class="radar-wrap">
+        <canvas id="fieldRadarCanvas" width="260" height="260"></canvas>
+      </div>
+      <div class="chips" style="justify-content:space-between;">
+        <button type="button" class="chip active" id="fieldNextDotBtn">Next Fielder (#1)</button>
+        <button type="button" class="btn btn-gold btn-sm" id="closeFieldBtn">Apply Field</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Shot Map & Presets Modal -->
   <div class="modal-bg" id="shotMapModal">

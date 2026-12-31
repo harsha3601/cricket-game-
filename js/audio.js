@@ -132,10 +132,13 @@ window.KC_AUDIO = (() => {
       noiseBurst(0.9, 640, 1.0, 0.09);
     },
     dive() { noiseBurst(0.28, 360, 1.2, 0.08); },
+    snick() { tone(1920, 0.028, "triangle", 0.16, 820); noiseBurst(0.035, 2400, 3.0, 0.08); },
+    auctionHammer() { tone(320, 0.09, "square", 0.14, 140); setTimeout(() => tone(640, 0.16, "triangle", 0.1), 85); },
     levelUp() {
       [523, 659, 784, 987, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.24, "triangle", 0.12), i * 85));
     },
     cheer() { noiseBurst(1.1, 680, 0.85, 0.11); },
+    crowdRoar() { noiseBurst(1.8, 560, 0.75, 0.15); },
     setRainAmbience,
     speak
   };

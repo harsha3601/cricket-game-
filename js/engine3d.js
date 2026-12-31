@@ -13,8 +13,8 @@ window.KC_3D = (() => {
   let starField, crowdPoints, rainPoints;
   let outfieldMesh, pitchMesh, ledWallMesh, lowerBowlMesh, upperBowlMesh, roofMesh, ropeMesh;
   let aimRingMesh, activeFielderRing;
-  let batter, bowler, keeper, umpire, fielders = [];
-  let ballMesh, trailMeshes = [];
+  let batter, nonStriker, bowler, keeper, umpire, fielders = [];
+  let ballMesh, seamMesh, trailMeshes = [];
   let nearStumps = [], nearBails = [], farStumps = [];
   let bailsFlying = false, bailVels = [];
 
@@ -157,6 +157,31 @@ window.KC_3D = (() => {
     gloveL.position.set(-0.32, 0.87, -0.02);
     g.add(armL, gloveL);
 
+    const stripeMat = new THREE.MeshStandardMaterial({ color: opts.secondary || "#f5c542", roughness: 0.5 });
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.14, 0.295), stripeMat);
+    stripe.position.set(0, 1.18, 0);
+    stripe.visible = false;
+    g.add(stripe);
+
+    // Original player face details (eyes, beard, shades, headband)
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+    [-0.055, 0.055].forEach((ex) => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.017, 6, 6), eyeMat);
+      eye.position.set(ex, 1.655, -0.152);
+      g.add(eye);
+    });
+    const beard = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.09), new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.9 }));
+    beard.position.set(0, 1.54, -0.125);
+    beard.visible = false;
+    const shades = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.052, 0.045), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.75, roughness: 0.15 }));
+    shades.position.set(0, 1.655, -0.156);
+    shades.visible = false;
+    const headband = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.022, 6, 18), stripeMat);
+    headband.rotation.x = Math.PI / 2;
+    headband.position.set(0, 1.71, 0);
+    headband.visible = false;
+    g.add(beard, shades, headband);
+
     if (opts.hasBat) {
       const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.34, 8), batGripMat);
       handle.position.set(0, -0.58, -0.06);
@@ -166,7 +191,7 @@ window.KC_3D = (() => {
       armPivot.add(handle, blade);
     }
 
-    return { group: g, armPivot, leftLeg, rightLeg, jerseyMat, pantsMat, helmetMat, skinMat, padMat, gloveMat, batBladeMat, batGripMat };
+    return { group: g, armPivot, leftLeg, rightLeg, jerseyMat, stripeMat, stripe, pantsMat, helmetMat, skinMat, padMat, gloveMat, batBladeMat, batGripMat, beard, shades, headband };
   }
 
   function init(canvasEl) {
@@ -358,6 +383,11 @@ window.KC_3D = (() => {
     batter.group.rotation.y = Math.PI * 0.08;
     scene.add(batter.group);
 
+    nonStriker = createPlayerMesh({ hasHelmet: true, hasBat: true, hasPads: true });
+    nonStriker.group.position.set(-1.35, 0, -PITCH_HALF + 0.85);
+    nonStriker.group.rotation.y = Math.PI;
+    scene.add(nonStriker.group);
+
     bowler = createPlayerMesh({});
     bowler.group.position.set(0.45, 0, -PITCH_HALF - 5.5);
     bowler.group.rotation.y = Math.PI;
@@ -383,11 +413,17 @@ window.KC_3D = (() => {
       fielders.push(f);
     });
 
-    // Ball + Trail
+    // Ball + Stitched Seam + Trail
     ballMesh = new THREE.Mesh(
       new THREE.SphereGeometry(0.145, 16, 16),
-      new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x550000, emissiveIntensity: 0.35, roughness: 0.3 })
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x334155, emissiveIntensity: 0.25, roughness: 0.28 })
     );
+    seamMesh = new THREE.Mesh(
+      new THREE.TorusGeometry(0.146, 0.013, 6, 20),
+      new THREE.MeshBasicMaterial({ color: 0x1f2937 })
+    );
+    seamMesh.rotation.y = Math.PI * 0.35;
+    ballMesh.add(seamMesh);
     ballMesh.castShadow = true;
     ballMesh.visible = false;
     scene.add(ballMesh);
@@ -464,6 +500,15 @@ window.KC_3D = (() => {
       dirLight.intensity = 0.95 * overcastDim; dirLight.color.setHex(0xfb923c);
       starField.visible = true;
       floodLights.forEach((f) => { f.bank.material.color.setHex(0xfef08a); f.light.intensity = 0.9; });
+    } else if (lightMode === "dusk") {
+      const bg = weatherMode === "clear" ? 0x4c1d3d : 0x2e1a2b;
+      scene.background = new THREE.Color(bg);
+      scene.fog = new THREE.Fog(bg, weatherMode === "rain" ? 52 : 82, 205);
+      ambientLight.intensity = 0.40 * overcastDim;
+      hemiLight.color.setHex(0xf472b6); hemiLight.intensity = 0.65 * overcastDim;
+      dirLight.intensity = 0.85 * overcastDim; dirLight.color.setHex(0xf97316);
+      starField.visible = weatherMode === "clear";
+      floodLights.forEach((f) => { f.bank.material.color.setHex(0xfde68a); f.light.intensity = 1.35; });
     } else {
       scene.background = new THREE.Color(0x061022);
       scene.fog = new THREE.Fog(0x061022, weatherMode === "rain" ? 52 : 85, 210);
@@ -475,16 +520,34 @@ window.KC_3D = (() => {
     }
   }
 
+  function setBallType(ballKey) {
+    if (!ready || !ballMesh) return;
+    const bt = window.KC_DATA.BALL_TYPES[ballKey] || window.KC_DATA.BALL_TYPES.white;
+    ballMesh.material.color.set(bt.color);
+    ballMesh.material.emissive.set(bt.emissive);
+    ballMesh.material.emissiveIntensity = ballKey === "pink" ? 0.55 : 0.25;
+    if (seamMesh) seamMesh.material.color.set(bt.seam);
+  }
+
   function applyKits(batKit, bowlKit) {
     if (!ready) return;
-    batter.jerseyMat.color.set(batKit.primary);
-    batter.pantsMat.color.set(batKit.pants || batKit.helmet || "#111827");
-    batter.helmetMat.color.set(batKit.helmet || "#111827");
-    batter.skinMat.color.set(batKit.skin || "#d69e72");
-    batter.padMat.color.set(batKit.padColor || "#f8fafc");
-    batter.gloveMat.color.set(batKit.gloveColor || "#f8fafc");
-    batter.batBladeMat.color.set(batKit.batColor || "#e6c184");
-    batter.batGripMat.color.set(batKit.gripColor || "#111827");
+    [batter, nonStriker].forEach((pl) => {
+      if (!pl) return;
+      pl.jerseyMat.color.set(batKit.primary);
+      pl.stripeMat.color.set(batKit.secondary || "#f5c542");
+      pl.stripe.visible = batKit.jerseyPattern === "stripes";
+      pl.pantsMat.color.set(batKit.pants || batKit.helmet || "#111827");
+      pl.helmetMat.color.set(batKit.helmet || "#111827");
+      pl.skinMat.color.set(batKit.skin || "#d69e72");
+      pl.padMat.color.set(batKit.padColor || "#f8fafc");
+      pl.gloveMat.color.set(batKit.gloveColor || "#f8fafc");
+      pl.batBladeMat.color.set(batKit.batColor || "#e6c184");
+      pl.batGripMat.color.set(batKit.gripColor || "#111827");
+    });
+    const fs = batKit.faceStyle || "classic";
+    batter.beard.visible = fs === "beard";
+    batter.shades.visible = fs === "shades";
+    batter.headband.visible = fs === "band";
 
     bowler.jerseyMat.color.set(bowlKit.primary);
     bowler.pantsMat.color.set(bowlKit.secondary || "#1e293b");
@@ -493,6 +556,18 @@ window.KC_3D = (() => {
     fielders.forEach((f) => {
       f.jerseyMat.color.set(bowlKit.primary);
       f.pantsMat.color.set(bowlKit.secondary || "#1e293b");
+    });
+  }
+
+  function setFieldPositions(coords) {
+    if (!ready || !Array.isArray(coords)) return;
+    fielders.forEach((f, idx) => {
+      const c = coords[idx];
+      if (!c) return;
+      f.homeX = c[0];
+      f.homeZ = c[1];
+      f.group.position.set(c[0], 0, c[1]);
+      f.group.lookAt(0, 0, 8);
     });
   }
 
@@ -558,6 +633,10 @@ window.KC_3D = (() => {
     } else if (role === "bowl" || mode === "bowl") {
       camTargetPos.set(-0.8, 3.8, -16.5);
       camTargetLook.set(0, 1.0, 8.5);
+    } else if (mode === "pro") {
+      // Batsman's Pro helmet/shoulder perspective!
+      camTargetPos.set(-0.42, 1.92, PITCH_HALF - 0.15);
+      camTargetLook.set(0.0, 0.95, -PITCH_HALF + 2.0);
     } else if (mode === "zoom") {
       camTargetPos.set(-0.9, 2.7, 14.3);
       camTargetLook.set(0, 1.2, -5);
@@ -598,7 +677,9 @@ window.KC_3D = (() => {
     init,
     resize,
     applyEnvironment,
+    setBallType,
     applyKits,
+    setFieldPositions,
     resetStumps,
     explodeStumps,
     resetFielders,
@@ -608,6 +689,7 @@ window.KC_3D = (() => {
     render,
     setTrail,
     get batter() { return batter; },
+    get nonStriker() { return nonStriker; },
     get bowler() { return bowler; },
     get keeper() { return keeper; },
     get umpire() { return umpire; },
