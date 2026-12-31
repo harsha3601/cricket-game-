@@ -2,1527 +2,238 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cricket Champions 27 — Play Online</title>
-  <meta name="description" content="Cricket Champions 27: IPL Franchise Edition. Enter your name, play quick cricket matches in the browser, earn XP, and level up." />
-  <link rel="icon" type="image/png" href="./app/src/main/res/drawable/ic_user_logo_square.png" />
-  <style>
-    :root {
-      --bg: #080f1d;
-      --bg-elev: #0f192d;
-      --card: #132038;
-      --card-high: #192a48;
-      --border: rgba(255, 255, 255, 0.12);
-      --gold: #f5c542;
-      --gold-dim: rgba(245, 197, 66, 0.18);
-      --emerald: #22c55e;
-      --emerald-dim: rgba(34, 197, 94, 0.18);
-      --cyan: #38bdf8;
-      --crimson: #ef4444;
-      --white: #f8fafc;
-      --muted: #94a3b8;
-      --radius: 18px;
-      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background:
-        radial-gradient(900px 500px at 80% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(700px 420px at 15% 0%, rgba(245, 197, 66, 0.14), transparent 55%),
-        var(--bg);
-      color: var(--white);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
-
-    /* Top Nav */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(8, 15, 29, 0.82);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1.5px solid var(--gold);
-    }
-
-    .brand-title { font-size: 1rem; color: var(--white); }
-    .brand-sub { font-size: 0.68rem; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .nav-links a:hover { background: rgba(255, 255, 255, 0.08); color: var(--white); }
-
-    .profile-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 12px 6px 6px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid rgba(245, 197, 66, 0.45);
-      cursor: pointer;
-    }
-
-    .avatar-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: var(--bg);
-      background: linear-gradient(135deg, #f5c542, #ea580c);
-      border: 1.5px solid var(--gold);
-      flex-shrink: 0;
-    }
-
-    .pill-meta { display: flex; flex-direction: column; line-height: 1.15; }
-    .pill-name { font-size: 0.82rem; font-weight: 700; color: var(--white); }
-    .pill-sub { font-size: 0.68rem; color: var(--gold); font-weight: 600; }
-
-    /* Hero */
-    .hero {
-      padding: 28px 0 22px;
-    }
-
-    .hero-card {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      box-shadow: var(--shadow);
-      min-height: 330px;
-      display: grid;
-      align-items: end;
-      background: var(--bg-elev);
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(8, 15, 29, 0.20) 0%,
-        rgba(8, 15, 29, 0.65) 55%,
-        rgba(8, 15, 29, 0.96) 100%
-      );
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 197, 66, 0.7);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.9rem, 4.4vw, 3.1rem);
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      line-height: 1.08;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      max-width: 560px;
-      color: #dbeafe;
-      font-size: 0.98rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.12s, filter 0.15s;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn:hover { filter: brightness(1.06); }
-
-    .btn-gold { background: var(--gold); color: var(--bg); }
-    .btn-emerald { background: var(--emerald); color: #052e16; }
-    .btn-outline {
-      background: rgba(15, 25, 45, 0.75);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(84px, 1fr));
-      gap: 10px;
-      background: rgba(8, 15, 29, 0.72);
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .hstat { text-align: center; }
-    .hstat strong { display: block; font-size: 1.25rem; color: var(--gold); }
-    .hstat span { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
-
-    /* Sections */
-    section { padding: 20px 0; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 {
-      font-size: 1.38rem;
-      font-weight: 800;
-      color: var(--white);
-    }
-
-    .section-head p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Player Level Bar Card */
-    .level-card {
-      background: linear-gradient(135deg, var(--card-high), #101e36);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .lv-badge {
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
-      background: var(--gold-dim);
-      border: 2px solid var(--gold);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      font-weight: 900;
-      color: var(--gold);
-      line-height: 1.1;
-    }
-
-    .lv-badge small { font-size: 0.62rem; letter-spacing: 0.8px; display: block; }
-    .lv-badge span { font-size: 1.3rem; }
-
-    .lv-info-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .lv-rank { font-size: 1.05rem; font-weight: 800; color: var(--white); }
-    .lv-xp-text { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
-
-    .progress-track {
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--emerald), var(--gold));
-      transition: width 0.35s ease;
-    }
-
-    .lv-sub {
-      margin-top: 6px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .coin-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 197, 66, 0.6);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.96rem;
-      white-space: nowrap;
-    }
-
-    /* Interactive Game Arena */
-    .arena-shell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .arena-hud-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: #0d1629;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .scoreboard {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .score-big {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .score-meta {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-
-    .hud-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn {
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--card-high);
-      color: var(--white);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chip-btn.active {
-      border-color: var(--gold);
-      background: var(--gold-dim);
-      color: var(--gold);
-    }
-
-    .canvas-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 8.2;
-      min-height: 290px;
-      background: #091829;
-      overflow: hidden;
-    }
-
-    #gameCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .timing-overlay {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(8, 15, 29, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      width: 190px;
-    }
-
-    .timing-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 5px;
-    }
-
-    .timing-track {
-      position: relative;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 28%, #22c55e 43%, #22c55e 57%, #f59e0b 72%, #ef4444 100%);
-      overflow: visible;
-    }
-
-    .timing-cursor {
-      position: absolute;
-      top: -3px;
-      left: 50%;
-      width: 4px;
-      height: 16px;
-      border-radius: 3px;
-      background: #ffffff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-      transform: translateX(-50%);
-    }
-
-    .banner-burst {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.8);
-      font-size: clamp(2rem, 6vw, 3.6rem);
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.85);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s, transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-
-    .banner-burst.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.05);
-    }
-
-    .arena-controls {
-      padding: 14px 16px;
-      background: #0d1629;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .shot-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .commentary-strip {
-      padding: 10px 16px;
-      background: rgba(56, 189, 248, 0.08);
-      border-top: 1px solid rgba(56, 189, 248, 0.22);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-      color: #e0f2fe;
-    }
-
-    .live-tag {
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--crimson);
-      color: var(--white);
-      font-size: 0.65rem;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      flex-shrink: 0;
-    }
-
-    /* Teams Row */
-    .teams-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .team-pill {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(4, 9, 20, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      border: 1px solid rgba(245, 197, 66, 0.55);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .modal img.modal-logo {
-      width: 82px;
-      height: 82px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .modal h2 { font-size: 1.5rem; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
-    .modal p { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; }
-
-    .input-box {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: var(--bg);
-      color: var(--white);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    .input-box:focus { border-color: var(--gold); }
-
-    .avatar-picker {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .av-opt {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .av-opt.selected { border-color: #ffffff; transform: scale(1.1); }
-
-    .error-text {
-      color: var(--crimson);
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-      min-height: 18px;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 28px;
-      border-top: 1px solid var(--border);
-      padding: 22px 0 34px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 720px) {
-      .level-card { grid-template-columns: auto 1fr; }
-      .coin-chip { grid-column: 1 / -1; justify-self: start; }
-      .timing-overlay { width: 150px; top: 8px; right: 8px; padding: 6px 8px; }
-      .hero-content { padding: 18px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cricket Champions 27 — 3D Browser Cricket</title>
+  <meta name="description" content="Play Cricket Champions 27 right in your browser with a Three.js 3D cricket stadium, swipe batting controls, animated characters, ball physics, scoreboard, and best score tracking." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <img src="./app/src/main/res/drawable/ic_user_logo_square.png" alt="Cricket Champions 27 logo" />
-        <div>
-          <div class="brand-title">CRICKET CHAMPIONS 27</div>
-          <div class="brand-sub">IPL Franchise Edition</div>
-        </div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#play">Play Now</a>
-        <a href="#teams">Teams</a>
-        <div class="profile-pill" id="openNameBtn" title="Change Player Name">
-          <div class="avatar-dot" id="navAvatar">P</div>
-          <div class="pill-meta">
-            <span class="pill-name" id="navName">Player</span>
-            <span class="pill-sub" id="navLevelCoins">LV 1 • 10 Coins</span>
+  <!-- ============================
+       1. LOGIN / CREATE ACCOUNT
+       ============================ -->
+  <section id="authScreen" class="screen auth-screen">
+    <div class="auth-shell">
+      <div class="auth-hero">
+        <img src="./assets/logo.png" alt="Cricket Champions 27 Trophy Stadium" />
+        <div class="auth-hero-grad"></div>
+        <div class="auth-hero-content">
+          <span class="kicker">3D Browser Cricket</span>
+          <h1>Cricket Champions 27</h1>
+          <p>
+            Step into a live Three.js 3D cricket stadium directly in your browser.
+            Pick your batter, swipe to smash sixes and fours, bowl out opponents,
+            and chase your best score.
+          </p>
+          <div class="auth-pills">
+            <span class="auth-pill">3D Stadium</span>
+            <span class="auth-pill">Swipe Controls</span>
+            <span class="auth-pill">Ball Physics</span>
+            <span class="auth-pill">Best Score</span>
           </div>
         </div>
-      </nav>
-    </div>
-  </header>
+      </div>
 
-  <main class="container" id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-card">
-        <img class="hero-bg" src="./app/src/main/res/drawable/img_user_logo.png" alt="Cricket Champions 27 Trophy Stadium" />
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
+      <div class="auth-panel">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tabLogin">Login</button>
+          <button type="button" class="tab-btn" id="tabSignup">Create Account</button>
+        </div>
+
+        <form id="authForm" autocomplete="on" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field hidden" id="usernameField">
+            <label for="authUsername">Player Name</label>
+            <input type="text" id="authUsername" maxlength="20" placeholder="e.g. Virat, Captain" />
+          </div>
+
+          <div class="field">
+            <label for="authEmail" id="authEmailLabel">Email or Player Name</label>
+            <input type="text" id="authEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="Minimum 4 characters" required />
+          </div>
+
+          <div class="auth-error" id="authError"></div>
+
+          <button type="submit" class="btn btn-gold" id="authSubmitBtn">Login &amp; Enter Menu</button>
+        </form>
+
+        <p class="auth-note">
+          Your login, best score, and stats stay saved automatically in this browser until you click Logout.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       2. MAIN MENU & CHARACTER SELECT
+       ============================ -->
+  <section id="menuScreen" class="screen menu-screen hidden">
+    <div class="menu-wrap">
+      <header class="menu-header">
+        <div class="brand-row">
+          <img src="./assets/icon.png" alt="Cricket Champions 27" />
           <div>
-            <div class="badge">Live Web Edition</div>
-            <h1>Cricket Champions 27</h1>
-            <p>
-              Enter your player name, smash sixes right here in your browser, earn XP and coins,
-              and level up from Rookie to Hall of Famer.
-            </p>
-            <div class="hero-actions">
-              <a href="#play" class="btn btn-gold">Play Quick Match</a>
-              <button class="btn btn-outline" id="changeNameHeroBtn">Set Player Name</button>
-            </div>
+            <div class="brand-name">CRICKET CHAMPIONS 27</div>
+            <div class="brand-sub">3D Stadium Edition</div>
           </div>
+        </div>
+        <div class="player-bar">
+          <div class="stat-chip">Player: <strong id="menuPlayerName">—</strong></div>
+          <div class="stat-chip">Best Score: <strong id="menuBestScore">0</strong></div>
+          <div class="stat-chip">Sixes: <strong id="menuTotalSixes">0</strong></div>
+          <div class="stat-chip">Matches: <strong id="menuMatches">0</strong></div>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </header>
 
-          <div class="hero-stats">
-            <div class="hstat"><strong>10</strong><span>IPL Teams</span></div>
-            <div class="hstat"><strong>₹90Cr</strong><span>Mega Auction</span></div>
-            <div class="hstat"><strong>+20</strong><span>Win Coins</span></div>
+      <div class="menu-banner">
+        <img src="./assets/logo.png" alt="Cricket Stadium Trophy" />
+        <div class="menu-banner-grad"></div>
+        <div class="menu-banner-inner">
+          <div>
+            <span class="kicker">Main Menu</span>
+            <h2>Ready to Take the Crease?</h2>
+            <p>Choose your batting character, select the opposing bowler style, set your overs, and step straight into the 3D stadium.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="quickStartBtn">PLAY 3D MATCH</button>
+        </div>
+      </div>
+
+      <!-- Character Selection -->
+      <div class="section-card">
+        <div class="section-title">
+          <h3>Select Your Batter Character</h3>
+          <span>Each batter brings a unique jersey kit, helmet, power &amp; timing rating</span>
+        </div>
+        <div class="char-grid" id="batterGrid"></div>
+      </div>
+
+      <!-- Match Options -->
+      <div class="options-row">
+        <div class="section-card">
+          <div class="section-title">
+            <h3>Opponent Bowler</h3>
+            <span>Changes ball speed &amp; curve</span>
+          </div>
+          <div class="chip-row" id="bowlerChips">
+            <button type="button" class="opt-chip active" data-bowler="fast">Express Fast (145 km/h)</button>
+            <button type="button" class="opt-chip" data-bowler="swing">Swing Master (134 km/h)</button>
+            <button type="button" class="opt-chip" data-bowler="spin">Leg Spin (92 km/h)</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">
+            <h3>Match Format &amp; Lighting</h3>
+            <span>Switch anytime</span>
+          </div>
+          <div class="chip-row" id="oversChips">
+            <button type="button" class="opt-chip active" data-overs="1">1 Over</button>
+            <button type="button" class="opt-chip" data-overs="2">2 Overs</button>
+            <button type="button" class="opt-chip" data-overs="5">5 Overs</button>
+            <button type="button" class="opt-chip" data-overs="0">Endless</button>
+          </div>
+          <div class="chip-row" id="lightChips">
+            <button type="button" class="opt-chip active" data-light="night">Night Floodlights</button>
+            <button type="button" class="opt-chip" data-light="day">Sunny Day</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Player Level Progress Card -->
-    <section id="play">
-      <div class="level-card">
-        <div class="lv-badge">
-          <small>LEVEL</small>
-          <span id="lvNum">1</span>
+      <div class="start-bar">
+        <div class="start-summary" id="startSummary">
+          Batter: <strong>Arjun Verma</strong> • Bowler: <strong>Express Fast</strong> • <strong>1 Over</strong>
         </div>
-        <div>
-          <div class="lv-info-top">
-            <span class="lv-rank" id="lvRank">Rookie</span>
-            <span class="lv-xp-text" id="lvXpText">0 / 100 XP</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="lvProgressFill"></div>
-          </div>
-          <div class="lv-sub" id="lvSub">
-            SIX +12 XP • FOUR +8 XP • Match Win +80 XP • Level up earns bonus coins!
-          </div>
-        </div>
-        <div class="coin-chip">🪙 <span id="coinBalance">10</span> Coins</div>
+        <button type="button" class="btn btn-emerald" id="startMatchBtn" style="min-width:210px;">
+          ENTER 3D STADIUM
+        </button>
       </div>
-
-      <!-- Interactive Playable Stadium Game -->
-      <div class="arena-shell">
-        <div class="arena-hud-top">
-          <div class="scoreboard">
-            <div class="score-big" id="scoreText">0 / 0</div>
-            <div class="score-meta" id="oversText">0.0 (1.0) overs • High: 0</div>
-            <div class="score-meta" id="lastBallsText">This over: —</div>
-          </div>
-          <div class="hud-controls">
-            <button class="chip-btn active" data-overs="1">1 Over</button>
-            <button class="chip-btn" data-overs="2">2 Overs</button>
-            <button class="chip-btn" data-overs="0">Endless</button>
-            <button class="chip-btn active" id="themeToggle">Night</button>
-            <button class="chip-btn active" id="soundToggle">Sound: ON</button>
-            <button class="chip-btn" id="resetMatchBtn">New Match</button>
-          </div>
-        </div>
-
-        <div class="canvas-wrap">
-          <canvas id="gameCanvas"></canvas>
-          <div class="timing-overlay">
-            <div class="timing-labels">
-              <span style="color:#ef4444">EARLY</span>
-              <span style="color:#22c55e">PERFECT</span>
-              <span style="color:#ef4444">LATE</span>
-            </div>
-            <div class="timing-track">
-              <div class="timing-cursor" id="timingCursor"></div>
-            </div>
-          </div>
-          <div class="banner-burst" id="bannerBurst">SIX!</div>
-        </div>
-
-        <div class="arena-controls">
-          <div class="shot-group">
-            <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Shot:</span>
-            <button class="chip-btn" data-shot="push">PUSH</button>
-            <button class="chip-btn active" data-shot="stroke">STROKE</button>
-            <button class="chip-btn" data-shot="loft">LOFT</button>
-          </div>
-          <div class="shot-group">
-            <span style="font-size:0.76rem;color:var(--muted);">Tip: Tap button or press <strong>Space</strong> when the ball nears the crease</span>
-            <button class="btn btn-gold" id="actionBtn" style="min-width:150px;">BOWL BALL</button>
-          </div>
-        </div>
-
-        <div class="commentary-strip">
-          <span class="live-tag">LIVE</span>
-          <span id="commentaryText">Welcome to Cricket Champions 27! Click BOWL BALL (or press Space) to start your innings.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 Franchises -->
-    <section id="teams">
-      <div class="section-head">
-        <div>
-          <h2>10 IPL Franchises</h2>
-          <p>Lead any squad to the 2027 Championship</p>
-        </div>
-      </div>
-      <div class="teams-wrap">
-        <span class="team-pill">MI • Mumbai</span>
-        <span class="team-pill">CSK • Chennai</span>
-        <span class="team-pill">RCB • Bengaluru</span>
-        <span class="team-pill">KKR • Kolkata</span>
-        <span class="team-pill">SRH • Hyderabad</span>
-        <span class="team-pill">RR • Rajasthan</span>
-        <span class="team-pill">DC • Delhi</span>
-        <span class="team-pill">PBKS • Punjab</span>
-        <span class="team-pill">GT • Gujarat</span>
-        <span class="team-pill">LSG • Lucknow</span>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>Cricket Champions 27</strong> • IPL Franchise Edition</div>
-      <div>Progress, player name, level &amp; coins auto-save in your browser.</div>
     </div>
-  </footer>
+  </section>
 
-  <!-- Enter Player Name Modal -->
-  <div class="modal-backdrop" id="nameModal">
-    <div class="modal">
-      <img class="modal-logo" src="./app/src/main/res/drawable/ic_user_logo_square.png" alt="Cricket Champions 27 logo" />
-      <h2>ENTER YOUR NAME</h2>
-      <p>No login or password needed — jump straight into the stadium and start leveling up!</p>
-      <input type="text" id="playerNameInput" class="input-box" maxlength="20" placeholder="e.g. Virat, Rohit, Captain" />
-      <div class="avatar-picker" id="avatarPicker"></div>
-      <div class="error-text" id="nameError"></div>
-      <button class="btn btn-gold" id="saveNameBtn" style="width:100%;">ENTER GAME</button>
+  <!-- ============================
+       3. FULLSCREEN 3D STADIUM GAME
+       ============================ -->
+  <section id="gameScreen" class="screen game-screen hidden">
+    <canvas id="threeCanvas"></canvas>
+    <canvas id="swipeCanvas"></canvas>
+
+    <!-- Top Broadcast HUD -->
+    <div class="hud-top">
+      <div class="scoreboard-box">
+        <div class="sb-row">
+          <span class="sb-team" id="hudTeamLabel">STRIKER</span>
+          <span class="sb-score" id="hudScore">0 / 0</span>
+        </div>
+        <div class="sb-meta" id="hudOversMeta">Overs 0.0 (1.0) • Best: 0 • CRR 0.00</div>
+        <div class="sb-balls" id="hudBalls"></div>
+      </div>
+
+      <div class="hud-right-col">
+        <div class="hud-actions">
+          <button type="button" class="hud-pill" id="hudCamBtn">Cam: TV</button>
+          <button type="button" class="hud-pill active" id="hudLightBtn">Night</button>
+          <button type="button" class="hud-pill active" id="hudSoundBtn">Sound: ON</button>
+          <button type="button" class="hud-pill" id="hudMenuBtn">Menu</button>
+        </div>
+
+        <div class="timing-box">
+          <div class="timing-lbls">
+            <span style="color:#ef4444">EARLY</span>
+            <span style="color:#22c55e">PERFECT</span>
+            <span style="color:#ef4444">LATE</span>
+          </div>
+          <div class="timing-track">
+            <div class="timing-needle" id="timingNeedle"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-burst" id="eventBurst">SIX!</div>
+    <div class="swipe-hint" id="swipeHint">Swipe up / left / right on the pitch to bat — or tap BOWL</div>
+
+    <!-- Bottom Controls & Commentary -->
+    <div class="hud-bottom">
+      <div class="controls-bar">
+        <div class="shot-btns">
+          <button type="button" class="hud-pill" data-power="push">PUSH</button>
+          <button type="button" class="hud-pill active" data-power="drive">DRIVE</button>
+          <button type="button" class="hud-pill" data-power="loft">LOFT</button>
+        </div>
+        <button type="button" class="btn btn-gold" id="gameActionBtn" style="min-width:155px;">BOWL BALL</button>
+      </div>
+      <div class="comm-bar">
+        <span class="live-badge">LIVE</span>
+        <span id="commText">Welcome to the 3D Stadium! Tap BOWL BALL (or press Space) to start the delivery.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Innings Over Summary Modal -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="modal-card">
+      <h2 id="summaryTitle">INNINGS COMPLETE!</h2>
+      <p id="summarySub" style="color:#cbd5e1;font-size:0.92rem;"></p>
+      <div class="modal-stats">
+        <div class="mstat"><strong id="sumRuns">0</strong><span>Runs</span></div>
+        <div class="mstat"><strong id="sumSixes">0</strong><span>Sixes</span></div>
+        <div class="mstat"><strong id="sumBest" style="color:#f5c542;">0</strong><span>Best</span></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn btn-outline" id="sumMenuBtn" style="flex:1;">Main Menu</button>
+        <button type="button" class="btn btn-gold" id="sumReplayBtn" style="flex:1;">Play Again</button>
+      </div>
     </div>
   </div>
 
-  <!-- Level Up Modal -->
-  <div class="modal-backdrop" id="levelModal">
-    <div class="modal">
-      <div style="font-size:3rem;margin-bottom:6px;">⭐</div>
-      <h2 id="levelModalTitle">LEVEL UP! LV 2</h2>
-      <p id="levelModalDesc">New Rank: Rookie • +7 Bonus Coins Awarded!</p>
-      <button class="btn btn-emerald" id="levelModalOkBtn" style="width:100%;">Keep Playing!</button>
-    </div>
-  </div>
-
-  <script>
-    (() => {
-      const STORAGE_KEY = "cc27_web_profile_v1";
-      const GRADIENTS = [
-        "linear-gradient(135deg, #f5c542, #ea580c)",
-        "linear-gradient(135deg, #38bdf8, #1d4ed8)",
-        "linear-gradient(135deg, #22c55e, #0f766e)",
-        "linear-gradient(135deg, #ec4899, #7e22ce)",
-        "linear-gradient(135deg, #ef4444, #991b1b)"
-      ];
-
-      function xpForLevel(lv) {
-        return 100 + (Math.max(1, lv) - 1) * 75;
-      }
-
-      function rankTitle(lv) {
-        if (lv >= 20) return "Hall of Famer";
-        if (lv >= 15) return "All-Time Icon";
-        if (lv >= 10) return "Captain";
-        if (lv >= 7) return "IPL Pro";
-        if (lv >= 5) return "State Star";
-        if (lv >= 3) return "Club Batter";
-        return "Rookie";
-      }
-
-      function bonusCoinsForLevel(lv) {
-        return 5 + Math.min(lv, 10);
-      }
-
-      function loadProfile() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
-          return JSON.parse(raw);
-        } catch {
-          return null;
-        }
-      }
-
-      function saveProfile(p) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {}
-      }
-
-      let profile = loadProfile();
-      let selectedAvatar = profile ? profile.avatarIdx : 0;
-
-      // Audio synthesizer (Web Audio API)
-      let audioCtx = null;
-      let soundOn = true;
-
-      function ensureAudio() {
-        if (!soundOn) return null;
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-        return audioCtx;
-      }
-
-      function playTone(freq, dur, type = "sine", gainVal = 0.08, slideTo = null) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
-        gain.gain.setValueAtTime(gainVal, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + dur);
-      }
-
-      function sfxBat(big) {
-        playTone(big ? 240 : 190, 0.08, "triangle", 0.22, 95);
-        if (big) {
-          setTimeout(() => playTone(520, 0.14, "sine", 0.12, 780), 60);
-          setTimeout(() => playTone(660, 0.18, "sine", 0.10, 990), 140);
-        }
-      }
-
-      function sfxWicket() {
-        playTone(180, 0.12, "sawtooth", 0.15, 70);
-        setTimeout(() => playTone(120, 0.2, "square", 0.10, 55), 90);
-      }
-
-      function sfxLevelUp() {
-        [523, 659, 784, 1046].forEach((f, i) => {
-          setTimeout(() => playTone(f, 0.22, "triangle", 0.14), i * 100);
-        });
-      }
-
-      // DOM refs
-      const navAvatar = document.getElementById("navAvatar");
-      const navName = document.getElementById("navName");
-      const navLevelCoins = document.getElementById("navLevelCoins");
-      const lvNum = document.getElementById("lvNum");
-      const lvRank = document.getElementById("lvRank");
-      const lvXpText = document.getElementById("lvXpText");
-      const lvProgressFill = document.getElementById("lvProgressFill");
-      const coinBalance = document.getElementById("coinBalance");
-
-      const nameModal = document.getElementById("nameModal");
-      const playerNameInput = document.getElementById("playerNameInput");
-      const nameError = document.getElementById("nameError");
-      const avatarPicker = document.getElementById("avatarPicker");
-
-      const levelModal = document.getElementById("levelModal");
-      const levelModalTitle = document.getElementById("levelModalTitle");
-      const levelModalDesc = document.getElementById("levelModalDesc");
-
-      function renderProfile() {
-        const p = profile || { name: "Player", avatarIdx: 0, coins: 10, xp: 0, level: 1, highScore: 0 };
-        const req = xpForLevel(p.level);
-        const pct = Math.max(0, Math.min(100, Math.round((p.xp / req) * 100)));
-        const rank = rankTitle(p.level);
-
-        navAvatar.textContent = (p.name[0] || "P").toUpperCase();
-        navAvatar.style.background = GRADIENTS[p.avatarIdx % GRADIENTS.length];
-        navName.textContent = p.name;
-        navLevelCoins.textContent = `LV ${p.level} • ${p.coins} Coins`;
-
-        lvNum.textContent = p.level;
-        lvRank.textContent = rank;
-        lvXpText.textContent = `${p.xp} / ${req} XP`;
-        lvProgressFill.style.width = pct + "%";
-        coinBalance.textContent = p.coins;
-        updateScoreHud();
-      }
-
-      function grantRewards(xpGain, coinGain, reason) {
-        if (!profile) return;
-        profile.xp += xpGain;
-        profile.coins += coinGain;
-        let levelsGained = 0;
-        let bonusCoins = 0;
-        while (profile.xp >= xpForLevel(profile.level)) {
-          profile.xp -= xpForLevel(profile.level);
-          profile.level += 1;
-          levelsGained += 1;
-          bonusCoins += bonusCoinsForLevel(profile.level);
-        }
-        profile.coins += bonusCoins;
-        saveProfile(profile);
-        renderProfile();
-
-        if (levelsGained > 0) {
-          sfxLevelUp();
-          levelModalTitle.textContent = `LEVEL UP! LV ${profile.level}`;
-          levelModalDesc.textContent = `New Rank: ${rankTitle(profile.level)} • ${reason} • +${bonusCoins} Bonus Coins!`;
-          levelModal.classList.add("open");
-        }
-      }
-
-      // Avatar picker UI
-      GRADIENTS.forEach((grad, idx) => {
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = "av-opt" + (idx === selectedAvatar ? " selected" : "");
-        el.style.background = grad;
-        el.setAttribute("aria-label", `Pick avatar color ${idx + 1}`);
-        el.addEventListener("click", () => {
-          selectedAvatar = idx;
-          Array.from(avatarPicker.children).forEach((c, i) => c.classList.toggle("selected", i === idx));
-        });
-        avatarPicker.appendChild(el);
-      });
-
-      function openNameModal() {
-        nameError.textContent = "";
-        playerNameInput.value = profile ? profile.name : "";
-        selectedAvatar = profile ? profile.avatarIdx : 0;
-        Array.from(avatarPicker.children).forEach((c, i) => c.classList.toggle("selected", i === selectedAvatar));
-        nameModal.classList.add("open");
-        setTimeout(() => playerNameInput.focus(), 60);
-      }
-
-      function commitName() {
-        const cleaned = playerNameInput.value.trim();
-        if (cleaned.length < 2) {
-          nameError.textContent = "Please enter at least 2 letters.";
-          return;
-        }
-        if (profile) {
-          profile.name = cleaned;
-          profile.avatarIdx = selectedAvatar;
-        } else {
-          profile = { name: cleaned, avatarIdx: selectedAvatar, coins: 10, xp: 0, level: 1, highScore: 0 };
-          setCommentary(`Welcome, ${cleaned}! Level 1 Rookie — +10 starter coins added!`);
-        }
-        saveProfile(profile);
-        renderProfile();
-        nameModal.classList.remove("open");
-      }
-
-      document.getElementById("saveNameBtn").addEventListener("click", commitName);
-      playerNameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") commitName(); });
-      document.getElementById("openNameBtn").addEventListener("click", openNameModal);
-      document.getElementById("changeNameHeroBtn").addEventListener("click", openNameModal);
-      document.getElementById("levelModalOkBtn").addEventListener("click", () => levelModal.classList.remove("open"));
-
-      // ==============================
-      // PLAYABLE STADIUM CANVAS GAME
-      // ==============================
-      const canvas = document.getElementById("gameCanvas");
-      const ctx = canvas.getContext("2d");
-      const scoreText = document.getElementById("scoreText");
-      const oversText = document.getElementById("oversText");
-      const lastBallsText = document.getElementById("lastBallsText");
-      const timingCursor = document.getElementById("timingCursor");
-      const bannerBurst = document.getElementById("bannerBurst");
-      const actionBtn = document.getElementById("actionBtn");
-      const commentaryText = document.getElementById("commentaryText");
-
-      let maxOvers = 1;
-      let isNight = true;
-      let shotType = "stroke";
-      let matchState = {
-        runs: 0,
-        wickets: 0,
-        balls: 0,
-        overLog: [],
-        over: false
-      };
-
-      // Delivery state: "ready" | "runup" | "flight" | "hit" | "dead"
-      let phase = "ready";
-      let deliveryT = 0; // 0 -> 1 flight from bowler to crease
-      let swingCurve = 0;
-      let ball = { x: 0, y: 0, vx: 0, vy: 0, trail: [] };
-      let batSwingT = 0;
-      let particles = [];
-      let burstTimer = 0;
-
-      function setCommentary(text) {
-        commentaryText.textContent = text;
-      }
-
-      function showBurst(text, color) {
-        bannerBurst.textContent = text;
-        bannerBurst.style.color = color;
-        bannerBurst.classList.add("show");
-        burstTimer = 1.15;
-      }
-
-      function updateScoreHud() {
-        const oversDone = `${Math.floor(matchState.balls / 6)}.${matchState.balls % 6}`;
-        const cap = maxOvers > 0 ? `(${maxOvers}.0)` : "(∞)";
-        const hi = profile ? profile.highScore || 0 : 0;
-        scoreText.textContent = `${matchState.runs} / ${matchState.wickets}`;
-        oversText.textContent = `${oversDone} ${cap} overs • High: ${hi}`;
-        lastBallsText.textContent = "This over: " + (matchState.overLog.length ? matchState.overLog.slice(-6).join(" ") : "—");
-      }
-
-      function resetMatch() {
-        matchState = { runs: 0, wickets: 0, balls: 0, overLog: [], over: false };
-        phase = "ready";
-        deliveryT = 0;
-        ball.trail = [];
-        particles = [];
-        actionBtn.textContent = "BOWL BALL";
-        actionBtn.disabled = false;
-        setCommentary("New match ready! Hit BOWL BALL (or Space) to face the first delivery.");
-        updateScoreHud();
-      }
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.max(320, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(180, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
-
-      function startDelivery() {
-        if (matchState.over) {
-          resetMatch();
-          return;
-        }
-        phase = "flight";
-        deliveryT = 0;
-        swingCurve = (Math.random() - 0.5) * 48;
-        ball.trail = [];
-        actionBtn.textContent = "SWING!";
-        setCommentary("Bowler steams in and delivers...");
-      }
-
-      function resolveShot() {
-        if (phase !== "flight") return;
-        batSwingT = 1;
-
-        // Perfect timing window centered at deliveryT = 0.84
-        const diff = deliveryT - 0.84;
-        const absDiff = Math.abs(diff);
-
-        let runs = 0;
-        let isOut = false;
-        let label = "DOT";
-        let burstColor = "#94a3b8";
-        let line = "Good solid defense back to the bowler.";
-
-        if (shotType === "loft") {
-          if (absDiff < 0.08) {
-            runs = 6; label = "SIX!"; burstColor = "#f5c542";
-            line = "SIX! That's gone all the way into the stands!";
-          } else if (absDiff < 0.16) {
-            runs = 4; label = "FOUR!"; burstColor = "#22c55e";
-            line = "That's a magnificent FOUR racing to the rope!";
-          } else if (absDiff < 0.24) {
-            runs = Math.random() < 0.55 ? 2 : 1; label = `+${runs}`; burstColor = "#38bdf8";
-            line = "High in the air... lands safely for a quick run.";
-          } else {
-            isOut = true; label = "OUT!"; burstColor = "#ef4444";
-            line = "OUT! Mistimed the loft and caught at long-on!";
-          }
-        } else if (shotType === "stroke") {
-          if (absDiff < 0.065) {
-            runs = Math.random() < 0.42 ? 6 : 4;
-            label = runs === 6 ? "SIX!" : "FOUR!";
-            burstColor = runs === 6 ? "#f5c542" : "#22c55e";
-            line = runs === 6 ? "SIX! Clean strike over extra cover!" : "What a fantastic shot! Racing away for FOUR!";
-          } else if (absDiff < 0.16) {
-            runs = Math.random() < 0.45 ? 2 : 1; label = `+${runs}`; burstColor = "#38bdf8";
-            line = "Well timed into the gap — easy running between the wickets.";
-          } else if (absDiff < 0.27) {
-            runs = 0; label = "DOT"; burstColor = "#cbd5e1";
-            line = "Straight to the fielder, no run taken.";
-          } else {
-            isOut = true; label = "OUT!"; burstColor = "#ef4444";
-            line = "OUT! What a brilliant delivery — timber!";
-          }
-        } else {
-          // Push (safest)
-          if (absDiff < 0.13) {
-            runs = Math.random() < 0.2 ? 4 : (Math.random() < 0.65 ? 1 : 2);
-            label = runs === 4 ? "FOUR!" : `+${runs}`;
-            burstColor = runs === 4 ? "#22c55e" : "#38bdf8";
-            line = runs === 4 ? "Crisp push right through cover for FOUR!" : "Soft hands, quick single!";
-          } else if (absDiff < 0.28) {
-            runs = 0; label = "DOT"; burstColor = "#cbd5e1";
-            line = "Calmly defended.";
-          } else {
-            isOut = Math.random() < 0.45;
-            label = isOut ? "OUT!" : "DOT";
-            burstColor = isOut ? "#ef4444" : "#cbd5e1";
-            line = isOut ? "OUT! Edged behind to the keeper!" : "Close shave! Ball whizzes past the bat.";
-          }
-        }
-
-        // Apply outcome
-        matchState.balls += 1;
-        if (isOut) {
-          matchState.wickets += 1;
-          matchState.overLog.push("W");
-          sfxWicket();
-        } else {
-          matchState.runs += runs;
-          matchState.overLog.push(runs === 0 ? "•" : String(runs));
-          if (runs > 0) sfxBat(runs >= 4);
-          else playTone(140, 0.06, "triangle", 0.09);
-        }
-
-        if (profile && matchState.runs > (profile.highScore || 0)) {
-          profile.highScore = matchState.runs;
-          saveProfile(profile);
-        }
-
-        // Burst particles
-        const rect = canvas.getBoundingClientRect();
-        const count = runs >= 6 ? 34 : (runs >= 4 ? 22 : (isOut ? 20 : 8));
-        for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = 70 + Math.random() * 210;
-          particles.push({
-            x: rect.width * 0.5,
-            y: rect.height * 0.66,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 70,
-            color: burstColor,
-            life: 0.7 + Math.random() * 0.5
-          });
-        }
-
-        // Set ball flight trajectory
-        phase = "hit";
-        const angle = (Math.random() - 0.5) * Math.PI * 0.9 - Math.PI / 2;
-        const speed = runs >= 6 ? 560 : (runs >= 4 ? 420 : (runs > 0 ? 230 : 120));
-        ball.vx = Math.cos(angle) * speed * (runs === 0 ? 0.4 : 1);
-        ball.vy = isOut ? -110 : Math.sin(angle) * speed * 0.72;
-
-        showBurst(label, burstColor);
-        setCommentary(line);
-
-        // Award XP & Coins
-        const xpEarned = isOut ? 2 : (runs >= 6 ? 12 : (runs >= 4 ? 8 : (runs > 0 ? runs * 2 : 1)));
-        const coinEarned = runs >= 6 ? 1 : 0;
-        grantRewards(xpEarned, coinEarned, label);
-
-        // Check innings over
-        const reachedLimit = (maxOvers > 0 && matchState.balls >= maxOvers * 6) || matchState.wickets >= 5;
-        if (reachedLimit) {
-          matchState.over = true;
-          const bonusXp = 45;
-          const bonusCoin = matchState.runs >= 12 ? 3 : 1;
-          setTimeout(() => {
-            grantRewards(bonusXp, bonusCoin, "Innings Complete!");
-            setCommentary(`Innings over! Final score: ${matchState.runs}/${matchState.wickets} (+${bonusXp} XP, +${bonusCoin} Coins!).`);
-          }, 350);
-          actionBtn.textContent = "PLAY AGAIN";
-        } else {
-          actionBtn.textContent = "BOWL BALL";
-        }
-
-        updateScoreHud();
-      }
-
-      function handleAction() {
-        ensureAudio();
-        if (phase === "ready" || phase === "hit" || phase === "dead") {
-          startDelivery();
-        } else if (phase === "flight") {
-          resolveShot();
-        }
-      }
-
-      actionBtn.addEventListener("click", handleAction);
-      window.addEventListener("keydown", (e) => {
-        if (nameModal.classList.contains("open") || levelModal.classList.contains("open")) return;
-        if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
-          e.preventDefault();
-          handleAction();
-        }
-      });
-
-      document.querySelectorAll("[data-shot]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          shotType = btn.dataset.shot;
-          document.querySelectorAll("[data-shot]").forEach((b) => b.classList.toggle("active", b === btn));
-        });
-      });
-
-      document.querySelectorAll("[data-overs]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          maxOvers = Number(btn.dataset.overs);
-          document.querySelectorAll("[data-overs]").forEach((b) => b.classList.toggle("active", b === btn));
-          resetMatch();
-        });
-      });
-
-      document.getElementById("themeToggle").addEventListener("click", (e) => {
-        isNight = !isNight;
-        e.currentTarget.textContent = isNight ? "Night" : "Day";
-        e.currentTarget.classList.toggle("active", isNight);
-      });
-
-      document.getElementById("soundToggle").addEventListener("click", (e) => {
-        soundOn = !soundOn;
-        e.currentTarget.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
-        e.currentTarget.classList.toggle("active", soundOn);
-      });
-
-      document.getElementById("resetMatchBtn").addEventListener("click", resetMatch);
-
-      // Render Loop
-      let lastTs = performance.now();
-      function frame(ts) {
-        const dt = Math.min(0.05, (ts - lastTs) / 1000);
-        lastTs = ts;
-
-        const w = canvas.getBoundingClientRect().width;
-        const h = canvas.getBoundingClientRect().height;
-
-        // Sky
-        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.44);
-        if (isNight) {
-          sky.addColorStop(0, "#050b18");
-          sky.addColorStop(1, "#13294b");
-        } else {
-          sky.addColorStop(0, "#2563eb");
-          sky.addColorStop(1, "#93c5fd");
-        }
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, h * 0.44);
-
-        // Floodlight towers
-        [0.12, 0.88].forEach((tx) => {
-          const x = w * tx;
-          ctx.fillStyle = "#334155";
-          ctx.fillRect(x - 3, h * 0.08, 6, h * 0.25);
-          ctx.fillStyle = isNight ? "#fef08a" : "#e2e8f0";
-          ctx.fillRect(x - 16, h * 0.06, 32, 12);
-          if (isNight) {
-            const beam = ctx.createRadialGradient(x, h * 0.07, 4, x, h * 0.22, w * 0.26);
-            beam.addColorStop(0, "rgba(255,250,205,0.28)");
-            beam.addColorStop(1, "rgba(255,250,205,0)");
-            ctx.fillStyle = beam;
-            ctx.beginPath();
-            ctx.arc(x, h * 0.07, w * 0.26, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-
-        // Crowd stands
-        ctx.fillStyle = isNight ? "#0b1325" : "#1e3a5f";
-        ctx.fillRect(0, h * 0.27, w, h * 0.14);
-        for (let i = 0; i < 65; i++) {
-          const cx = (i / 64) * w;
-          const cy = h * (0.29 + ((i * 19) % 10) * 0.01);
-          const colors = ["#f5c542", "#38bdf8", "#22c55e", "#ef4444", "#f8fafc"];
-          ctx.fillStyle = colors[i % colors.length];
-          ctx.globalAlpha = 0.55;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        // Outfield grass with stripes
-        const grass = ctx.createLinearGradient(0, h * 0.40, 0, h);
-        grass.addColorStop(0, isNight ? "#114d2c" : "#1f7a3d");
-        grass.addColorStop(1, isNight ? "#0d3820" : "#155e2f");
-        ctx.fillStyle = grass;
-        ctx.fillRect(0, h * 0.40, w, h * 0.60);
-
-        // LED boundary rope
-        ctx.strokeStyle = "#f5c542";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(0, h * 0.41);
-        ctx.lineTo(w, h * 0.41);
-        ctx.stroke();
-
-        // Perspective cricket pitch
-        ctx.fillStyle = "#c2a878";
-        ctx.beginPath();
-        ctx.moveTo(w * 0.45, h * 0.42);
-        ctx.lineTo(w * 0.55, h * 0.42);
-        ctx.lineTo(w * 0.65, h * 0.98);
-        ctx.lineTo(w * 0.35, h * 0.98);
-        ctx.closePath();
-        ctx.fill();
-
-        // Crease lines
-        ctx.strokeStyle = "rgba(255,255,255,0.85)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.43, h * 0.48);
-        ctx.lineTo(w * 0.57, h * 0.48);
-        ctx.moveTo(w * 0.37, h * 0.78);
-        ctx.lineTo(w * 0.63, h * 0.78);
-        ctx.stroke();
-
-        // Bowler silhouette at far end
-        ctx.fillStyle = "#ef4444";
-        ctx.fillRect(w * 0.49 - 7, h * 0.39, 14, 24);
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.arc(w * 0.49, h * 0.37, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Stumps at striker end
-        ctx.strokeStyle = "#fef08a";
-        ctx.lineWidth = 3;
-        [-10, 0, 10].forEach((ox) => {
-          ctx.beginPath();
-          ctx.moveTo(w * 0.5 + ox, h * 0.85);
-          ctx.lineTo(w * 0.5 + ox, h * 0.74);
-          ctx.stroke();
-        });
-
-        // Batter + bat swing
-        if (batSwingT > 0) batSwingT = Math.max(0, batSwingT - dt * 3.8);
-        const bx = w * 0.455;
-        const by = h * 0.75;
-        ctx.fillStyle = "#2563eb";
-        ctx.fillRect(bx - 10, by - 30, 20, 40);
-        ctx.fillStyle = "#f8fafc";
-        ctx.beginPath();
-        ctx.arc(bx, by - 40, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.save();
-        ctx.translate(bx + 10, by - 10);
-        ctx.rotate(-0.6 + Math.sin(batSwingT * Math.PI) * 1.9);
-        ctx.fillStyle = "#d97706";
-        ctx.fillRect(0, -4, 42, 8);
-        ctx.restore();
-
-        // Update ball
-        if (phase === "flight") {
-          deliveryT += dt * 0.92;
-          const p = Math.min(deliveryT, 1.15);
-          const bxPos = w * 0.5 + Math.sin(p * Math.PI) * swingCurve * (p * 0.7);
-          const bounce = p < 0.62 ? Math.abs(Math.sin(p * 1.6)) * 4 : Math.abs(Math.sin((p - 0.62) * 4.2)) * 22;
-          const byPos = h * (0.43 + p * 0.42) - bounce;
-          const r = 3.5 + p * 7;
-
-          ball.x = bxPos;
-          ball.y = byPos;
-          ball.trail.push({ x: bxPos, y: byPos, r });
-          if (ball.trail.length > 10) ball.trail.shift();
-
-          timingCursor.style.left = `${Math.max(4, Math.min(96, (p / 1.05) * 100))}%`;
-
-          if (deliveryT >= 1.05) {
-            phase = "dead";
-            matchState.balls += 1;
-            matchState.wickets += 1;
-            matchState.overLog.push("W");
-            sfxWicket();
-            showBurst("BOWLED!", "#ef4444");
-            setCommentary("OUT! You left it too late and got clean bowled!");
-            if ((maxOvers > 0 && matchState.balls >= maxOvers * 6) || matchState.wickets >= 5) {
-              matchState.over = true;
-              actionBtn.textContent = "PLAY AGAIN";
-            } else {
-              actionBtn.textContent = "BOWL BALL";
-            }
-            updateScoreHud();
-          }
-        } else if (phase === "hit") {
-          ball.x += ball.vx * dt;
-          ball.y += ball.vy * dt;
-          ball.vy += 320 * dt;
-          ball.trail.push({ x: ball.x, y: ball.y, r: 7 });
-          if (ball.trail.length > 14) ball.trail.shift();
-        } else {
-          timingCursor.style.left = "50%";
-        }
-
-        // Draw ball trail & ball
-        ball.trail.forEach((pt, idx) => {
-          ctx.fillStyle = `rgba(245,197,66,${(idx + 1) / (ball.trail.length * 2.2)})`;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r * 0.8, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        if (phase === "flight" || phase === "hit") {
-          ctx.fillStyle = "#dc2626";
-          ctx.beginPath();
-          ctx.arc(ball.x, ball.y, phase === "flight" ? 3.5 + deliveryT * 6.5 : 7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-
-        // Particles
-        particles = particles.filter((pt) => pt.life > 0);
-        particles.forEach((pt) => {
-          pt.x += pt.vx * dt;
-          pt.y += pt.vy * dt;
-          pt.vy += 360 * dt;
-          pt.life -= dt;
-          ctx.globalAlpha = Math.max(0, pt.life);
-          ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        ctx.globalAlpha = 1;
-
-        if (burstTimer > 0) {
-          burstTimer -= dt;
-          if (burstTimer <= 0) bannerBurst.classList.remove("show");
-        }
-
-        requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-
-      renderProfile();
-      if (!profile) {
-        openNameModal();
-      }
-    })();
-  </script>
+  <!-- Three.js for browser-based 3D gameplay -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="./js/game.js"></script>
 </body>
 </html>
