@@ -1,0 +1,12 @@
+{
+  "name": "king-cricket-3d-server",
+  "version": "1.0.0",
+  "description": "WebSocket multiplayer backend for KING CRICKET 3D (private rooms, 1v1 matchmaking, live turn sync).",
+  "main": "multiplayer-server.js",
+  "scripts": {
+    "start": "node multiplayer-server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
