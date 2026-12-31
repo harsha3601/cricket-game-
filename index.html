@@ -101,10 +101,22 @@
       <div class="topbar" data-topbar></div>
       <div class="card">
         <div class="card-title">
-          <h2>Select Teams</h2>
-          <span>Includes your created custom franchises &amp; drafted League squad</span>
+          <h2>Select Teams (IPL • ODI • T20I • Test)</h2>
+          <span id="teamCountLbl">38 real-player squads (418 players!)</span>
         </div>
-        <div class="grid-2">
+        <div class="chips" id="teamCatChips">
+          <button type="button" class="chip active" data-tcat="ipl">IPL (10)</button>
+          <button type="button" class="chip" data-tcat="odi">ODI (10)</button>
+          <button type="button" class="chip" data-tcat="t20i">T20I (10)</button>
+          <button type="button" class="chip" data-tcat="test">TEST (8)</button>
+          <button type="button" class="chip" data-tcat="all">ALL</button>
+          <button type="button" class="chip" data-tcat="custom">Custom</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="teamSearchInput">Search Team or Player</label>
+            <input id="teamSearchInput" placeholder="e.g. Kohli, Bumrah, Root, CSK..." />
+          </div>
           <div class="field">
             <label for="customTeamName">Custom Team Name Override (optional)</label>
             <input id="customTeamName" maxlength="22" placeholder="Leave blank for default team name" />

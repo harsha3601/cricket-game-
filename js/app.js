@@ -21,8 +21,10 @@
   const matchCfg = {
     mode: "quick",          // quick | practice | challenge | local2p | tournament | worldcup | league | test | odi | t20 | spectate
     challengeId: null,
-    userTeamId: "krc",
-    oppTeamId: "mbt",
+    userTeamId: "ipl_rcb",
+    oppTeamId: "ipl_mi",
+    teamCategory: "ipl",
+    teamSearch: "",
     customTeamName: "",
     strikerIdx: 0,
     bowlerIdx: 6,
@@ -245,14 +247,17 @@
       } else if (act === "test-cricket") {
         matchCfg.mode = "test"; matchCfg.challengeId = null; matchCfg.targetScore = null;
         matchCfg.formatKey = "test_dn"; matchCfg.ballType = "pink"; matchCfg.light = "dusk";
-        go("match-settings");
+        matchCfg.teamCategory = "test"; matchCfg.userTeamId = "test_ind"; matchCfg.oppTeamId = "test_aus";
+        go("teams");
       } else if (act === "odi-cricket") {
         matchCfg.mode = "odi"; matchCfg.challengeId = null; matchCfg.targetScore = null;
         matchCfg.formatKey = "odi"; matchCfg.ballType = "white"; matchCfg.light = "day";
+        matchCfg.teamCategory = "odi"; matchCfg.userTeamId = "odi_ind"; matchCfg.oppTeamId = "odi_aus";
         go("teams");
       } else if (act === "t20-cricket") {
         matchCfg.mode = "t20"; matchCfg.challengeId = null; matchCfg.targetScore = null;
         matchCfg.formatKey = "t20"; matchCfg.ballType = "white"; matchCfg.light = "night";
+        matchCfg.teamCategory = "t20i"; matchCfg.userTeamId = "t20_ind"; matchCfg.oppTeamId = "t20_eng";
         go("teams");
       } else if (act === "local-mp") {
         matchCfg.mode = "local2p"; matchCfg.challengeId = null; matchCfg.targetScore = null;
@@ -262,13 +267,13 @@
         go("multiplayer");
         mpLog("Connect to a WebSocket server and click 'Spectate Live' to watch ongoing matches in 3D.");
       } else if (act === "open-tournament") {
-        if (!tournament || tournament.mode !== "tournament") tournament = D.createTournament(matchCfg.userTeamId, "tournament", user()?.customTeams || []);
+        if (!tournament || tournament.mode !== "tournament") tournament = D.createTournament("t20_ind", "tournament", user()?.customTeams || []);
         go("tournament");
       } else if (act === "open-worldcup") {
-        if (!tournament || tournament.mode !== "worldcup") tournament = D.createTournament(matchCfg.userTeamId, "worldcup", user()?.customTeams || []);
+        if (!tournament || tournament.mode !== "worldcup") tournament = D.createTournament("odi_ind", "worldcup", user()?.customTeams || []);
         go("tournament");
       } else if (act === "open-league") {
-        if (!tournament || tournament.mode !== "league") tournament = D.createTournament(matchCfg.userTeamId, "league", user()?.customTeams || []);
+        if (!tournament || tournament.mode !== "league") tournament = D.createTournament("ipl_rcb", "league", user()?.customTeams || []);
         go("tournament");
       }
     }
@@ -352,34 +357,80 @@
   function renderTeams() {
     const grid = document.getElementById("teamGrid");
     const oppSel = document.getElementById("oppTeamSelect");
+    const searchEl = document.getElementById("teamSearchInput");
     const teams = allTeams();
-    grid.innerHTML = "";
-    oppSel.innerHTML = "";
-    teams.forEach((t) => {
-      const opt = document.createElement("option");
-      opt.value = t.id; opt.textContent = `${t.badge} ${t.name} (${t.city})`;
-      if (t.id === matchCfg.oppTeamId) opt.selected = true;
-      oppSel.appendChild(opt);
+    const q = (matchCfg.teamSearch || "").trim().toLowerCase();
 
+    document.querySelectorAll("#teamCatChips .chip").forEach((chip) => {
+      chip.classList.toggle("active", chip.dataset.tcat === matchCfg.teamCategory);
+      chip.onclick = () => {
+        matchCfg.teamCategory = chip.dataset.tcat;
+        A.click();
+        renderTeams();
+      };
+    });
+
+    const filtered = teams.filter((t) => {
+      const cat = t.category || "custom";
+      const catMatch = matchCfg.teamCategory === "all" || cat === matchCfg.teamCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const hitTeam = `${t.name} ${t.short} ${t.city}`.toLowerCase().includes(q);
+      const hitPlayer = (t.roster || []).some((p) => p.name.toLowerCase().includes(q));
+      return hitTeam || hitPlayer;
+    });
+
+    const totalPlayers = teams.reduce((sum, t) => sum + (t.roster ? t.roster.length : 0), 0);
+    document.getElementById("teamCountLbl").textContent = `${filtered.length} shown • ${teams.length} squads (${totalPlayers} players)`;
+
+    grid.innerHTML = "";
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;grid-column:1/-1;">No matching teams or players found. Try switching league tab or clearing search.</div>`;
+    }
+    filtered.forEach((t) => {
+      const star = (t.roster && t.roster[0]) ? t.roster[0].name : "";
       const c = document.createElement("button");
       c.type = "button";
       c.className = "sel-card" + (t.id === matchCfg.userTeamId ? " active" : "");
       c.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="team-badge" style="background:${esc(t.primary)};">${esc(t.badge)}</div>
-          <div><strong>${esc(t.name)}</strong><div style="font-size:0.72rem;color:var(--muted);">${esc(t.short)} • ${esc(t.city)}</div></div>
+          <div>
+            <strong>${esc(t.name)}</strong>
+            <div style="font-size:0.7rem;color:var(--gold);font-weight:800;">${esc((t.category || "CUSTOM").toUpperCase())} • ${esc(t.short)}</div>
+            <div style="font-size:0.68rem;color:var(--muted);">★ ${esc(star)}</div>
+          </div>
         </div>`;
       c.addEventListener("click", () => {
         matchCfg.userTeamId = t.id;
-        if (matchCfg.oppTeamId === t.id) matchCfg.oppTeamId = teams.find((x) => x.id !== t.id).id;
+        matchCfg.strikerIdx = 0;
+        matchCfg.bowlerIdx = Math.min(8, (t.roster || []).length - 1);
+        if (matchCfg.oppTeamId === t.id) {
+          const sameCatOpp = teams.find((x) => x.id !== t.id && (x.category || "custom") === (t.category || "custom"));
+          matchCfg.oppTeamId = (sameCatOpp || teams.find((x) => x.id !== t.id)).id;
+        }
         A.click();
         renderTeams();
       });
       grid.appendChild(c);
     });
+
+    oppSel.innerHTML = "";
+    const oppPool = filtered.length >= 2 ? filtered : teams;
+    oppPool.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `[${(t.category || "CUSTOM").toUpperCase()}] ${t.badge} ${t.name}`;
+      if (t.id === matchCfg.oppTeamId) opt.selected = true;
+      oppSel.appendChild(opt);
+    });
     oppSel.onchange = () => { matchCfg.oppTeamId = oppSel.value; };
+
+    if (document.activeElement !== searchEl) searchEl.value = matchCfg.teamSearch || "";
+    searchEl.oninput = () => { matchCfg.teamSearch = searchEl.value; renderTeams(); };
+
     const cust = document.getElementById("customTeamName");
-    cust.value = matchCfg.customTeamName;
+    if (document.activeElement !== cust) cust.value = matchCfg.customTeamName;
     cust.oninput = () => { matchCfg.customTeamName = cust.value.trim(); };
   }
 
